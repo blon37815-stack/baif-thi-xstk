@@ -1,3 +1,5 @@
+
+To exit full screen, press esc
 <!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
@@ -346,77 +348,174 @@ function markP1(i) {
   $('#p1s_' + i).classList.add('show');
 }
 
-// ================= DỮ LIỆU PHẦN 2: TRẢ LỜI NGẮN (5 MỤC) =================
+// ================= DỮ LIỆU PHẦN 2: TRẢ LỜI NGẮN (DẠNG ĐỀ BÀI + BẢNG + CÂU HỎI, NỘP MỚI HIỆN ĐÁP ÁN) =================
 const P2 = [
-  { name: "1. Mẫu (x̄, s)", tip: "x̄ = Σxᵢnᵢ/n • s dùng sx trên Casio MENU 6.",
-    rows: [
-      ["Câu 1", "Nước sạch: 1,2,3,4,7,8 (n=100)", "3,82", "1,737"],
-      ["Câu 2", "Khoảng 10–12 … 22–24 (n=400)", "17,02", "2,761"],
-      ["Câu 3", "Thu nhập 10–12 … 22–24 (n=110)", "17,22", "3,676"],
-      ["Câu 4", "Thu nhập 6..11 (n=100)", "8,50", "1,210"],
-      ["Câu 5", "Trọng lượng 0–5 … 30–35 (n=95)", "20,50", "7,488"],
-      ["Câu 7", "Nhu cầu 0–1 … 7–8 (n=400)", "3,62", "1,446"],
-      ["Câu 8", "Vitamin C 5–7 … 15–17 (n=100)", "11,70", "2,533"],
-      ["Câu 10", "Thời gian 14,16,18,20,24 (n=34)", "18,47", "2,596"]
-    ],
-    practice: ["Câu 1: Nhập trung bình mẫu x̄ (n=100)", 3.82, 0.02]
+  {
+    name: "1. Mẫu (x̄, s)",
+    tip: "x̄ = Σxᵢnᵢ/n • s dùng sx trên Casio MENU 6.",
+    blocks: [
+      {
+        title: "Bài 1.",
+        intro: "Khảo sát lượng nước sạch tiêu thụ (m³) của 100 hộ gia đình trong 1 tháng thu được bảng số liệu sau:",
+        headers: ["Lượng nước (X)", "1", "2", "3", "4", "7", "8"],
+        rows: [["Số hộ (nᵢ)", "10", "20", "15", "25", "18", "12"]],
+        qs: [
+          { q: "Câu 1. Trung bình mẫu x̄ là:", ans: 3.82, tol: 0.02, disp: "3,82", exp: "x̄ = (1·10 + 2·20 + 3·15 + 4·25 + 7·18 + 8·12) / 100 = 382/100 = 3,82." },
+          { q: "Câu 2. Độ lệch chuẩn mẫu s là:", ans: 1.737, tol: 0.02, disp: "1,737", exp: "Dùng Casio MENU 6 (1-Variable, Freq: On) đọc sx ≈ 1,737." }
+        ]
+      },
+      {
+        title: "Bài 2.",
+        intro: "Khảo sát thu nhập (triệu đồng/tháng) của 110 nhân viên công ty thu được bảng số liệu:",
+        headers: ["Thu nhập", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22", "22–24"],
+        rows: [["Số người (nᵢ)", "10", "12", "20", "25", "18", "15", "10"]],
+        qs: [
+          { q: "Câu 1. Trung bình mẫu x̄ (lấy trung điểm mỗi khoảng) là:", ans: 17.22, tol: 0.05, disp: "17,22", exp: "Trung điểm: 11, 13, 15, 17, 19, 21, 23 ⇒ x̄ ≈ 17,22." },
+          { q: "Câu 2. Độ lệch chuẩn mẫu s là:", ans: 3.676, tol: 0.05, disp: "3,676", exp: "Dùng Casio MENU 6 đọc sx ≈ 3,676." }
+        ]
+      }
+    ]
   },
-  { name: "2. Ước lượng TB", tip: "2 phía: x̄ ± u(α/2)·s/√n • Tối đa: +u(α) • Tối thiểu: −u(α).",
-    rows: [
-      ["1.1", "2 phía 95%, u=1,96", "—", "(4,779; 5,181)"],
-      ["1.2", "Tối đa 90%, u=1,28", "—", "5,111"],
-      ["1.3", "Tối thiểu 95%, u=1,64", "—", "4,812"],
-      ["2.1", "Tối đa 95%, n=95, u=1,64", "—", "21,760"],
-      ["2.3", "2 phía 95%, n=95, u=1,96", "—", "(18,994; 22,006)"],
-      ["3.3", "2 phía 96%, n=400, u=2,05", "—", "(3,472; 3,768)"]
-    ],
-    practice: ["Câu 1.1: Tính sai số ε = 1,96·1,0247/10", 0.2008, 0.005]
+  {
+    name: "2. Ước lượng TB",
+    tip: "2 phía: x̄ ± u(α/2)·s/√n • Tối đa: +u(α) • Tối thiểu: −u(α).",
+    blocks: [
+      {
+        title: "Bài 1.",
+        intro: "Mẫu kích thước n = 100 có trung bình mẫu x̄ = 4,98 và độ lệch chuẩn mẫu s = 1,0247.",
+        headers: ["Thông số", "n", "x̄", "s", "u(0,025)", "u(0,05)", "u(0,1)"],
+        rows: [["Giá trị", "100", "4,98", "1,0247", "1,96", "1,64", "1,28"]],
+        qs: [
+          { q: "Câu 1. Sai số ε khi ước lượng 2 phía độ tin cậy 95%:", ans: 0.201, tol: 0.005, disp: "0,201", exp: "ε = 1,96 × 1,0247 / √100 ≈ 0,2008." },
+          { q: "Câu 2. Cận trên (ước lượng tối đa) độ tin cậy 90%:", ans: 5.111, tol: 0.01, disp: "5,111", exp: "x̄ + u(0,1)·s/√n = 4,98 + 1,28×1,0247/10 ≈ 5,111." },
+          { q: "Câu 3. Cận dưới (ước lượng tối thiểu) độ tin cậy 95%:", ans: 4.812, tol: 0.01, disp: "4,812", exp: "x̄ − u(0,05)·s/√n = 4,98 − 1,64×1,0247/10 ≈ 4,812." }
+        ]
+      }
+    ]
   },
-  { name: "3. Ước lượng tỷ lệ", tip: "f = m/n, ε = u·√(f(1−f)/n).",
-    rows: [
-      ["Câu 1", "n=100, m=31, tối thiểu 95% (u=1,64)", "0,31", "0,234"],
-      ["Câu 2", "n=200, m=12, tối đa 95% (u=1,64)", "0,06", "0,088"],
-      ["Câu 3", "n=200, m=12, 2 phía 95% (u=1,96)", "0,06", "(0,027; 0,093)"],
-      ["Câu 5", "n=100, m=25, tối đa 96% (u=1,75)", "0,25", "0,326"],
-      ["Câu 10", "n=200, m=55, 2 phía 95% (u=1,96)", "0,275", "(0,213; 0,337)"]
-    ],
-    practice: ["Câu 1: Cận dưới tỷ lệ tối thiểu độ tin cậy 95%", 0.234, 0.01]
+  {
+    name: "3. Ước lượng tỷ lệ",
+    tip: "f = m/n, ε = u·√(f(1−f)/n).",
+    blocks: [
+      {
+        title: "Bài 1.",
+        intro: "Kiểm tra ngẫu nhiên n = 100 sản phẩm thấy m = 31 sản phẩm đạt loại A (tỷ lệ mẫu f = 0,31).",
+        headers: ["Thông số", "n", "m", "f = m/n", "u(0,05)"],
+        rows: [["Giá trị", "100", "31", "0,31", "1,64"]],
+        qs: [
+          { q: "Câu 1. Tỷ lệ mẫu f là:", ans: 0.31, tol: 0.005, disp: "0,31", exp: "f = 31 / 100 = 0,31." },
+          { q: "Câu 2. Cận dưới (ước lượng tối thiểu) độ tin cậy 95%:", ans: 0.234, tol: 0.01, disp: "0,234", exp: "f − 1,64·√(0,31·0,69/100) ≈ 0,234." }
+        ]
+      },
+      {
+        title: "Bài 2.",
+        intro: "Khảo sát n = 200 khách hàng thấy m = 12 khách chưa hài lòng (f = 0,06).",
+        headers: ["Thông số", "n", "m", "f = m/n", "u(0,025)", "u(0,05)"],
+        rows: [["Giá trị", "200", "12", "0,06", "1,96", "1,64"]],
+        qs: [
+          { q: "Câu 1. Cận trên (ước lượng tối đa) độ tin cậy 95%:", ans: 0.088, tol: 0.005, disp: "0,088", exp: "0,06 + 1,64·√(0,06·0,94/200) ≈ 0,088." },
+          { q: "Câu 2. Sai số ε khi ước lượng 2 phía độ tin cậy 95%:", ans: 0.033, tol: 0.003, disp: "0,033", exp: "1,96·√(0,06·0,94/200) ≈ 0,0329." }
+        ]
+      }
+    ]
   },
-  { name: "4. Kiểm định 1 tham số", tip: "TB: g=(x̄−μ₀)/(s/√n) • Tỷ lệ: g=(f−p₀)/√(p₀(1−p₀)/n).",
-    rows: [
-      ["Câu 3", "f=0,612; p₀=0,58; n=1000", "g =", "2,050"],
-      ["Câu 4", "x̄=3,5; μ₀=4; s=1,243; n=85", "g =", "−3,709"],
-      ["Câu 10", "x̄=20,5; μ₀=20; s=7,4876; n=95", "g =", "0,651"],
-      ["Câu 13", "x̄=15; μ₀=14; s=2,236; n=100", "g =", "4,472"],
-      ["Câu 15", "f=0,775; p₀=0,75; n=200", "g =", "0,816"]
-    ],
-    practice: ["Câu 10: Giá trị quan sát g", 0.651, 0.02]
+  {
+    name: "4. Kiểm định 1 tham số",
+    tip: "TB: g=(x̄−μ₀)/(s/√n) • Tỷ lệ: g=(f−p₀)/√(p₀(1−p₀)/n).",
+    blocks: [
+      {
+        title: "Bài 1.",
+        intro: "Kiểm định giả thuyết H₀: μ = 20 từ mẫu kích thước n = 95, x̄ = 20,5, s = 7,4876.",
+        headers: ["Thông số", "n", "x̄", "μ₀", "s"],
+        rows: [["Giá trị", "95", "20,5", "20", "7,4876"]],
+        qs: [
+          { q: "Câu 1. Giá trị thống kê quan sát g là:", ans: 0.651, tol: 0.02, disp: "0,651", exp: "g = (20,5 − 20) / (7,4876 / √95) ≈ 0,651." }
+        ]
+      },
+      {
+        title: "Bài 2.",
+        intro: "Kiểm định tỷ lệ H₀: p = 0,58 từ mẫu n = 1000 có tỷ lệ mẫu f = 0,612.",
+        headers: ["Thông số", "n", "f", "p₀"],
+        rows: [["Giá trị", "1000", "0,612", "0,58"]],
+        qs: [
+          { q: "Câu 1. Giá trị thống kê quan sát g là:", ans: 2.050, tol: 0.02, disp: "2,050", exp: "g = (0,612 − 0,58) / √(0,58·0,42/1000) ≈ 2,050." }
+        ]
+      }
+    ]
   },
-  { name: "5. Kiểm định 2 tham số", tip: "2 TB: g=(x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂).",
-    rows: [
-      ["Câu 14", "n₁=40, x̄₁=52, s₁²=16; n₂=50, x̄₂=49, s₂²=25", "g =", "3,162"],
-      ["Câu 15", "n₁=100, x̄₁=15,5, s₁=2; n₂=100, x̄₂=16,2, s₂=2,5", "g =", "−2,186"],
-      ["Câu 16", "n₁=64, x̄₁=250, s₁=24; n₂=64, x̄₂=242, s₂=32", "g =", "1,600"],
-      ["Câu 17", "n₁=200 (40 cận), n₂=300 (75 cận)", "f gộp =", "0,23"],
-      ["Câu 20", "n₁=400, f₁=0,6; n₂=500, f₂=0,5", "g =", "2,994"]
-    ],
-    practice: ["Câu 14: Giá trị quan sát g", 3.162, 0.02]
+  {
+    name: "5. Kiểm định 2 tham số",
+    tip: "2 TB: g=(x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂) • 2 tỷ lệ: dùng f gộp = (m₁+m₂)/(n₁+n₂).",
+    blocks: [
+      {
+        title: "Bài 1.",
+        intro: "So sánh hai trung bình tổng thể từ hai mẫu độc lập với bảng số liệu:",
+        headers: ["Mẫu", "n", "x̄", "s²"],
+        rows: [
+          ["Mẫu 1", "40", "52", "16"],
+          ["Mẫu 2", "50", "49", "25"]
+        ],
+        qs: [
+          { q: "Câu 1. Giá trị thống kê quan sát g là:", ans: 3.162, tol: 0.02, disp: "3,162", exp: "g = (52 − 49) / √(16/40 + 25/50) = 3 / √0,9 ≈ 3,162." }
+        ]
+      },
+      {
+        title: "Bài 2.",
+        intro: "So sánh hai tỷ lệ từ hai mẫu độc lập:",
+        headers: ["Mẫu", "n", "Số phần tử (m)"],
+        rows: [
+          ["Mẫu 1", "200", "40"],
+          ["Mẫu 2", "300", "75"]
+        ],
+        qs: [
+          { q: "Câu 1. Tỷ lệ gộp f̄ = (m₁+m₂)/(n₁+n₂) là:", ans: 0.23, tol: 0.005, disp: "0,23", exp: "f̄ = (40 + 75) / (200 + 300) = 115/500 = 0,23." }
+        ]
+      }
+    ]
   }
 ];
+
 $('#p2Btns').innerHTML = P2.map((m, i) => `<button data-i="${i}">${m.name}</button>`).join('');
 $('#p2Btns').onclick = e => {
   const i = e.target.dataset.i; if (i === undefined) return;
   const d = P2[+i];
-  $('#p2Body').innerHTML = `<div class="card"><b>${d.name}</b><br><span class="mu">Công thức: ${d.tip}</span>
-    <table><thead><tr><th>Câu</th><th>Dữ kiện / Dạng</th><th>Cột 1</th><th>Đáp án</th></tr></thead>
-    <tbody>${d.rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')}</tbody></table>
-    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)">
-      <b>Luyện nhanh:</b> ${d.practice[0]}<br>
-      <input type="text" id="p2in" placeholder="Nhập số"> <button class="btn" id="p2chk">Kiểm tra</button> <span id="p2res"></span>
-    </div></div>`;
-  $('#p2chk').onclick = () => {
-    const ok = Math.abs(pn($('#p2in').value) - d.practice[1]) <= d.practice[2];
-    $('#p2res').innerHTML = ok ? '<span class="tag-ok">✓ Đúng rồi!</span>' : `<span class="tag-no">✗ Chưa đúng (đáp án: ${d.practice[1]})</span>`;
+  let htmlOut = `<div class="card"><b>${d.name}</b><br><span class="mu">Công thức: ${d.tip} — <b>Làm xong bấm "Nộp bài &amp; Xem đáp án" mới hiện kết quả.</b></span></div>`;
+
+  d.blocks.forEach((b, bi) => {
+    const tbl = `<table><thead><tr>${b.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const qsHtml = b.qs.map((q, qi) => `
+      <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)">
+        <b>${q.q}</b><br>
+        <input type="text" id="p2i_${bi}_${qi}" placeholder="Nhập đáp án..." style="margin-top:6px">
+        <span id="p2r_${bi}_${qi}" style="margin-left:8px"></span>
+        <div class="sol" id="p2s_${bi}_${qi}"><b>Đáp án: ${q.disp}</b> — ${q.exp}</div>
+      </div>`).join('');
+    htmlOut += `<div class="card">
+      <p style="margin:0 0 6px"><b><u>${b.title}</u></b> ${b.intro}</p>
+      ${tbl}
+      ${qsHtml}
+    </div>`;
+  });
+
+  htmlOut += `<div class="pill-bar"><button class="btn" id="p2SubAll">Nộp bài &amp; Xem đáp án</button></div><div id="p2ResAll"></div>`;
+  $('#p2Body').innerHTML = htmlOut;
+
+  $('#p2SubAll').onclick = () => {
+    let total = 0, correct = 0;
+    d.blocks.forEach((b, bi) => {
+      b.qs.forEach((q, qi) => {
+        total++;
+        const inp = $('#p2i_' + bi + '_' + qi);
+        const val = pn(inp.value);
+        const ok = !isNaN(val) && Math.abs(val - q.ans) <= q.tol;
+        if (ok) correct++;
+        inp.disabled = true;
+        $('#p2r_' + bi + '_' + qi).innerHTML = ok ? '<span class="tag-ok">✓ Đúng</span>' : `<span class="tag-no">✗ Chưa đúng</span>`;
+        $('#p2s_' + bi + '_' + qi).classList.add('show');
+      });
+    });
+    $('#p2ResAll').innerHTML = `<div class="res-box">Kết quả: ${correct}/${total} câu đúng (${(correct/total*10).toFixed(1)}/10)</div>`;
   };
 };
 

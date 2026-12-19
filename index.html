@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập XSTK MAS707 — Dễ Học, Chia Mục Rõ Ràng</title>
+<style>
+  :root {
+    --bg: #f3f6fb; --surface: #ffffff; --surface-2: #edf1f8;
+    --fg: #182030; --mu: #5c677d; --ac: #2563eb; --ac-hover: #1d4ed8;
+    --ac-soft: rgba(37, 99, 235, 0.1); --bd: #dbe2ee;
+    --ok: #16a34a; --ok-bg: rgba(22, 163, 74, 0.12);
+    --no: #dc2626; --no-bg: rgba(220, 38, 38, 0.12);
+    --warn: #d97706; --warn-bg: rgba(217, 119, 6, 0.12);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f131a; --surface: #171d27; --surface-2: #212938;
+    --fg: #eef2f8; --mu: #94a3b8; --ac: #60a5fa; --ac-hover: #93c5fd;
+    --ac-soft: rgba(96, 165, 250, 0.15); --bd: #2a3446;
+    --ok: #4ade80; --ok-bg: rgba(74, 222, 128, 0.16);
+    --no: #f87171; --no-bg: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, sans-serif; }
+  header { background: var(--surface); border-bottom: 1px solid var(--bd); position: sticky; top: 0; z-index: 20; }
+  .head-in { max-width: 960px; margin: auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 1.15rem; }
+  .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--mu); }
+  main { max-width: 960px; margin: auto; padding: 14px 16px 48px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; background: var(--surface); padding: 8px; border-radius: var(--radius); border: 1px solid var(--bd); margin-bottom: 14px; }
+  button { background: var(--surface-2); color: var(--fg); border: 1px solid var(--bd); padding: 7px 13px; border-radius: 9px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  button:hover { border-color: var(--ac); color: var(--ac); }
+  button.on, .btn { background: var(--ac); color: #fff; border-color: var(--ac); font-weight: 600; }
+  [data-theme="dark"] button.on, [data-theme="dark"] .btn { color: #0f131a; }
+  section { display: none; }
+  section.on { display: block; }
+  h2 { font-size: 1.1rem; color: var(--ac); margin: 12px 0 8px; }
+  h3 { font-size: 0.98rem; margin: 10px 0 6px; }
+  .card, details { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); padding: 14px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .pill-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+  .grid-2 .card { margin: 0; }
+  label { display: flex; gap: 8px; align-items: flex-start; padding: 7px 9px; margin: 4px 0; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  label:hover { background: var(--surface-2); }
+  label.ok { background: var(--ok-bg); border-color: var(--ok); }
+  label.no { background: var(--no-bg); border-color: var(--no); }
+  .sol { display: none; background: var(--surface-2); border-left: 4px solid var(--ac); padding: 9px 12px; margin-top: 8px; border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+  .sol.show { display: block; }
+  .casio { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 7px 10px; margin-top: 6px; border-radius: 0 8px 8px 0; font-size: 0.88rem; }
+  code { background: var(--ac-soft); color: var(--ac); padding: 1px 5px; border-radius: 5px; font-weight: 600; font-size: 0.9em; }
+  .mu { color: var(--mu); font-size: 0.88rem; }
+  input[type="text"] { background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 7px; padding: 6px 9px; font: inherit; width: 11em; }
+  .tag-ok { color: var(--ok); font-weight: 600; }
+  .tag-no { color: var(--no); font-weight: 600; }
+  .res-box { background: var(--ac-soft); border: 1px solid var(--ac); border-radius: var(--radius); padding: 10px 14px; font-weight: 700; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+  th, td { border: 1px solid var(--bd); padding: 6px 8px; text-align: left; }
+  th { background: var(--surface-2); }
+  .timer { font-weight: 700; font-size: 1.05rem; color: var(--ac); background: var(--ac-soft); padding: 4px 10px; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <h1>Ôn tập XSTK (MAS707)</h1>
+      <p>Chia từng mục rõ ràng • Công thức • Casio fx-580VN X • Đáp án &amp; Trộn đề</p>
+    </div>
+    <button id="themeBtn">🌙 Tối</button>
+  </div>
+</header>
+
+<main>
+  <nav id="mainNav">
+    <button class="on" data-tab="t-ct">📘 Công thức &amp; Casio</button>
+    <button data-tab="t-p1">1️⃣ Phần 1: Trắc nghiệm</button>
+    <button data-tab="t-p2">2️⃣ Phần 2: Trả lời ngắn</button>
+    <button data-tab="t-p3">3️⃣ Phần 3: Tự luận</button>
+    <button data-tab="t-mix">🎲 Trộn đề 60 phút</button>
+  </nav>
+
+  <!-- MỤC 1: CÔNG THỨC & CASIO (ĐỦ CẢ 3 PHẦN) -->
+  <section id="t-ct" class="on">
+    <div class="card">
+      <h2>📘 PHẦN 1: TRẮC NGHIỆM — Xác suất cơ bản &amp; BNN 2 chiều</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><b>Cộng:</b> <code>P(A+B) = P(A) + P(B) − P(AB)</code> (xung khắc: <code>P(AB)=0</code>).</li>
+            <li><b>Nhân:</b> <code>P(AB) = P(A)·P(B|A)</code> (độc lập: <code>P(AB)=P(A)·P(B)</code>).</li>
+            <li><b>Điều kiện:</b> <code>P(B|A) = P(AB) / P(A)</code>.</li>
+            <li><b>Đối:</b> <code>P(Ā) = 1 − P(A)</code>.</li>
+            <li><b>Bernoulli:</b> <code>P(k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code>.</li>
+            <li><b>Đầy đủ:</b> <code>P(A) = Σ P(Hᵢ)·P(A|Hᵢ)</code>.</li>
+            <li><b>Bayes:</b> <code>P(Hⱼ|A) = P(Hⱼ)·P(A|Hⱼ) / P(A)</code>.</li>
+          </ul>
+        </div>
+        <div class="casio">
+          <b>🧮 Casio fx-580VN X (Phần 1):</b><br>
+          • <b>Bernoulli đúng k lần:</b> <code>MENU 7</code> → <code>4</code> (Binomial PD) → <code>2</code> (Variable) → nhập <code>x=k, N=n, p=p</code>.<br>
+          • <b>Bernoulli tối đa k lần (≤ k):</b> <code>MENU 7</code> → xuống → <code>1</code> (Binomial CD).<br>
+          • <b>Tổ hợp C(n,k):</b> Nhập <code>n</code> → <code>SHIFT ÷</code> (nCr) → nhập <code>k</code>.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📙 PHẦN 2: TRẢ LỜI NGẮN — Mẫu, Ước lượng &amp; Kiểm định</h2>
+      <div class="grid-2">
+        <div>
+          <h3>1. Thống kê mẫu (x̄, s)</h3>
+          <ul>
+            <li><code>x̄ = Σxᵢnᵢ / n</code> (bảng khoảng <code>[a; b)</code> lấy trung điểm <code>xᵢ = (a+b)/2</code>).</li>
+            <li><code>s = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ]</code>.</li>
+          </ul>
+          <h3>2. Ước lượng kỳ vọng (μ) &amp; tỷ lệ (p)</h3>
+          <ul>
+            <li><b>Kỳ vọng μ:</b> <code>ε = u · s / √n</code></li>
+            <li><b>Tỷ lệ p:</b> <code>f = m/n</code>, <code>ε = u · √[ f(1−f) / n ]</code></li>
+            <li>Hai phía (<code>1−α</code>): <code>[x̄ − ε; x̄ + ε]</code> (dùng <code>u(α/2)</code>).</li>
+            <li>Tối đa: <code>x̄ + ε</code> • Tối thiểu: <code>x̄ − ε</code> (dùng <code>u(α)</code>).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3. Kiểm định 1 tham số &amp; 2 tham số</h3>
+          <ul>
+            <li><b>1 TB:</b> <code>g = (x̄ − μ₀) / (s / √n)</code></li>
+            <li><b>1 Tỷ lệ:</b> <code>g = (f − p₀) / √[ p₀(1−p₀) / n ]</code></li>
+            <li><b>2 TB:</b> <code>g = (x̄₁ − x̄₂) / √( s₁²/n₁ + s₂²/n₂ )</code></li>
+            <li><b>2 Tỷ lệ:</b> <code>f = (m₁+m₂)/(n₁+n₂)</code>,<br><code>g = (f₁ − f₂) / √[ f(1−f)·(1/n₁ + 1/n₂) ]</code></li>
+            <li><b>Miền bác bỏ Wα:</b><br>
+              • <code>H₁: ≠</code> ⇒ <code>|g| &gt; u(α/2)</code><br>
+              • <code>H₁: &gt;</code> ⇒ <code>g &gt; u(α)</code> &nbsp;|&nbsp; <code>H₁: &lt;</code> ⇒ <code>g &lt; −u(α)</code>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="casio">
+        <b>🧮 Casio fx-580VN X (Phần 2) &amp; Bảng tra nhanh u:</b><br>
+        • <b>Tính x̄ và s:</b> <code>SHIFT MENU</code> → xuống → <code>3</code> (Statistics) → <code>1</code> (Frequency: On) → <code>MENU 6</code> → <code>1</code> (1-Variable) → nhập cột <code>x</code> và <code>FREQ</code> → bấm <code>AC</code> → <code>OPTN</code> → <code>2</code> (1-Variable Calc) → đọc <b>x̄</b> và <b>sx</b>.<br>
+        • <b>Giá trị tới hạn u thường gặp:</b><br>
+          – Độ tin cậy <b>90%</b> (α=0,1): <code>u(0,05)=1,645</code> • <code>u(0,1)=1,28</code><br>
+          – Độ tin cậy <b>95%</b> (α=0,05): <code>u(0,025)=1,96</code> • <code>u(0,05)=1,645</code><br>
+          – Độ tin cậy <b>96%</b> (α=0,04): <code>u(0,02)=2,05</code> • <code>u(0,04)=1,75</code><br>
+          – Độ tin cậy <b>97%</b> (α=0,03): <code>u(0,015)=2,17</code> • <code>u(0,03)=1,88</code><br>
+          – Độ tin cậy <b>99%</b> (α=0,01): <code>u(0,005)=2,58</code> • <code>u(0,01)=2,33</code>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📗 PHẦN 3: TỰ LUẬN — BNN Rời rạc &amp; BNN Liên tục</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Nhóm A: BNN Rời rạc (Câu 1–3)</h3>
+          <ul>
+            <li><b>Kỳ vọng:</b> <code>E(X) = Σ xᵢ · pᵢ</code></li>
+            <li><b>Phương sai:</b> <code>V(X) = E(X²) − [E(X)]²</code> với <code>E(X²) = Σ xᵢ² · pᵢ</code></li>
+            <li><b>Độ lệch chuẩn:</b> <code>σ = √V(X)</code></li>
+            <li><b>Mode:</b> Giá trị <code>xᵢ</code> có xác suất <code>pᵢ</code> lớn nhất.</li>
+            <li><b>Chi phí / Thời gian TB:</b> <code>E(Y) = Σ yᵢ · pᵢ</code></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Nhóm B: BNN Liên tục (Câu 4–10)</h3>
+          <ul>
+            <li><b>Tìm hằng số k, p, c:</b> Giải <code>∫ f(x) dx = 1</code> trên miền xác định.</li>
+            <li><b>Xác suất khoảng:</b> <code>P(a &lt; X &lt; b) = ∫ₐᵇ f(x) dx</code>.</li>
+            <li><b>Kỳ vọng:</b> <code>E(X) = ∫ x · f(x) dx</code>.</li>
+            <li><b>Phương sai:</b> <code>V(X) = ∫ x² · f(x) dx − [E(X)]²</code>.</li>
+            <li><b>Độ lệch chuẩn:</b> <code>σ = √V(X)</code>.</li>
+            <li><b>Câu phụ lặp n lần:</b> Lấy <code>p = P(a &lt; X &lt; b)</code> rồi lắp vào Bernoulli <code>C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="casio">
+        <b>🧮 Casio fx-580VN X (Phần 3):</b><br>
+        • <b>Tìm hằng số k:</b> Bấm <code>MENU 1</code> → phím tích phân <code>∫</code> nhập hàm (bỏ k ra ngoài) với 2 cận → được số <code>A</code> ⇒ <code>k = 1 / A</code>.<br>
+        • <b>Tính nhanh E(X), E(X²), P(a&lt;X&lt;b):</b> Dùng trực tiếp phím <code>∫</code> trên máy, sau đó lưu <code>E(X)</code> vào biến <code>A</code> (bấm <code>STO A</code>) để tính <code>V(X) = E(X²) − A²</code> và <code>σ = √Ans</code> cực nhanh, không bị sai số làm tròn!
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 2: PHẦN 1 TRẮC NGHIỆM -->
+  <section id="t-p1">
+    <div class="card">
+      <h2 style="margin-top:0">Chọn từng mục nhỏ để ôn tập</h2>
+      <div class="pill-bar" id="p1Btns"></div>
+    </div>
+    <div id="p1Mode" class="card" style="display:none"></div>
+    <div id="p1Body"></div>
+  </section>
+
+  <!-- MỤC 3: PHẦN 2 TRẢ LỜI NGẮN -->
+  <section id="t-p2">
+    <div class="card">
+      <h2 style="margin-top:0">Phần 2: Trả lời ngắn (5 mục đầy đủ)</h2>
+      <div class="pill-bar" id="p2Btns"></div>
+    </div>
+    <div id="p2Body"></div>
+  </section>
+
+  <!-- MỤC 4: PHẦN 3 TỰ LUẬN -->
+  <section id="t-p3">
+    <div class="card">
+      <h2 style="margin-top:0">Phần 3: Tự luận (10 câu đề cương)</h2>
+      <p class="mu" style="margin:0 0 6px"><b>Nhóm A — BNN Rời rạc:</b> Câu 1, 2, 3</p>
+      <div class="pill-bar" id="p3A"></div>
+      <p class="mu" style="margin:8px 0 6px"><b>Nhóm B — BNN Liên tục:</b> Câu 4 → Câu 10</p>
+      <div class="pill-bar" id="p3B"></div>
+    </div>
+    <div id="p3Body"></div>
+  </section>
+
+  <!-- MỤC 5: TRỘN ĐỀ 60 PHÚT -->
+  <section id="t-mix">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0">Đề thi thử trộn ngẫu nhiên</h2>
+        <p class="mu" style="margin:2px 0 0">8 câu Trắc nghiệm (mục 1–6) + 1 câu Trả lời ngắn + 1 câu Tự luận</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="timer" id="clock">60:00</span>
+        <button class="btn" id="newMix">🎲 Tạo đề mới</button>
+      </div>
+    </div>
+    <div id="mixBody"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const sh = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const pn = s => { s = (s || '').trim().replace(',', '.'); if (s.includes('/')) { const [a, b] = s.split('/'); return +a / +b; } return s === '' ? NaN : +s; };
+
+// Giao diện Sáng / Tối
+$('#themeBtn').onclick = () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  $('#themeBtn').textContent = dark ? '🌙 Tối' : '☀️ Sáng';
+};
+
+// Chuyển tab chính
+document.querySelectorAll('#mainNav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#mainNav button, main > section').forEach(el => el.classList.remove('on'));
+  b.classList.add('on');
+  $('#' + b.dataset.tab).classList.add('on');
+});
+
+// ================= DỮ LIỆU PHẦN 1: TRẮC NGHIỆM =================
+const P1 = [
+  { name: "1. Cộng, nhân, đối", tip: "P(A+B)=P(A)+P(B)−P(AB). Xung khắc: P(AB)=0. Độc lập: P(AB)=P(A)P(B).", qs: [
+    ["Công thức đúng với A, B bất kỳ?", ["P(A+B)=P(A)+P(B)","P(A+B)=P(A)+P(B)+P(AB)","P(A+B)=P(A)+P(B)−P(AB)","P(A+B)=P(Ā)+P(B̄)"], 2, "Cộng hai biến cố rồi trừ phần giao."],
+    ["P(A)>0. Công thức đúng?", ["P(AB)=P(A)P(B)","P(AB)=P(A)·P(B|A)","P(AB)=P(A)·P(A|B)","P(AB)=P(Ā)P(B̄)"], 1, "Công thức nhân tổng quát."],
+    ["A, B độc lập, P(A)=0,2; P(B)=0,3. P(A·B̄)=?", ["0,06","0,24","0,56","0,14"], 3, "0,2·(1−0,3)=0,14."],
+    ["A, B độc lập, P(A)=0,4; P(B)=0,25. P(A+B)=?", ["0,65","0,55","0,45","0,1"], 1, "0,4+0,25−0,4·0,25=0,55."],
+    ["A, B xung khắc, P(A)=0,1; P(B)=0,3. P(không xảy ra cái nào)=?", ["0,03","0,6","0,37","3/7"], 1, "1−(0,1+0,3)=0,6."],
+    ["A, B, C xung khắc từng đôi, P=0,2; 0,25; 0,3. P(không xảy ra cái nào)=?", ["0,1","0,45","0,25","0,15"], 2, "1−(0,2+0,25+0,3)=0,25."]
+  ]},
+  { name: "2. Điều kiện", tip: "P(B|A)=P(AB)/P(A). Từ khóa: 'biết rằng', 'khi đã'.", qs: [
+    ["P(UI)=0,12; P(Backend)=0,08; P(cả hai)=0,03. P(Backend|UI)=?", ["0,25","0,175","0,45","0,31"], 0, "0,03/0,12=0,25."],
+    ["Cao huyết áp 15%, tiểu đường 10%, cả hai 4%. P(tiểu đường|cao HA)=?", ["0,2567","0,2667","0,4512","0,315"], 1, "0,04/0,15=0,2667."],
+    ["Mua laptop 0,6; chuột 0,35; cả hai 0,15. P(chuột|laptop)=?", ["0,27","0,175","0,25","0,315"], 2, "0,15/0,6=0,25."],
+    ["Gió lớn 30%, mưa to 40%, cả hai 18%. P(mưa to|gió lớn)=?", ["0,6","0,75","0,45","0,36"], 0, "0,18/0,3=0,6."],
+    ["Quá nhiệt 0,06; áp lực thấp 0,05; cả hai 0,03. P(áp lực thấp|quá nhiệt)=?", ["0,255","0,85","0,43","0,5"], 3, "0,03/0,06=0,5."]
+  ]},
+  { name: "3. Bernoulli", tip: "P(k)=C(n,k)·p^k·(1−p)^(n−k). Casio: MENU 8 → Binomial PD.", qs: [
+    ["8 nơi, p=0,25. P(đúng 2 nơi)=?", ["0,68854","0,1752","0,003845","0,31146"], 3, "C(8,2)·0,25²·0,75⁶=0,31146."],
+    ["Bắn 5 viên, p=0,7. P(đúng 4 trúng)=?", ["0,3602","0,2631","0,7372","0,3025"], 0, "C(5,4)·0,7⁴·0,3=0,3602."],
+    ["5 ngã tư, đèn đỏ p=0,4. P(đúng 3 lần)=?", ["0,2604","0,2263","0,2304","0,3602"], 2, "C(5,3)·0,4³·0,6²=0,2304."],
+    ["10 máy tính, p=0,1 mất kết nối. P(đúng 2 máy)=?", ["0,1604","0,1937","0,1737","0,1302"], 1, "C(10,2)·0,1²·0,9⁸=0,1937."],
+    ["4 người con, p=0,5 con trai. P(đúng 2 con trai)=?", ["0,304","0,363","0,337","0,375"], 3, "C(4,2)·0,5⁴=0,375."]
+  ]},
+  { name: "4. Xác suất đầy đủ", tip: "P(A)=ΣP(Hᵢ)·P(A|Hᵢ): nhân từng cặp rồi cộng lại.", qs: [
+    ["Nhãn A,B,C: 45%,25%,30%; thích 90%,95%,92%. Tỷ lệ chung?", ["0,939","0,061","0,9185","0,0567"], 2, "0,45·0,9+0,25·0,95+0,3·0,92=0,9185."],
+    ["Máy A,B,C: 30%,35%,35%; hỏng 2%,3%,1%. P(hỏng)=?", ["0,0345","0,0185","0,9815","0,02"], 3, "0,006+0,0105+0,0035=0,02."],
+    ["Máy I,II,III: 40%,35%,25%; phế phẩm 1%,2%,3%. P(phế phẩm)=?", ["0,7975","0,3295","0,0185","0,389"], 2, "0,004+0,007+0,0075=0,0185."],
+    ["MXH 45%, Email 35%, TV 20%; mua 4%,2%,6%. Tỷ lệ mua?", ["0,795","0,329","0,037","0,389"], 2, "0,018+0,007+0,012=0,037."]
+  ]},
+  { name: "5. Bayes", tip: "P(Hⱼ|A)=P(Hⱼ)·P(A|Hⱼ)/P(A). Mẫu số là xác suất đầy đủ.", qs: [
+    ["Công ty A 40%, B 60%; lỗi 5%, 4%. Bóng lỗi, P(do B)=?", ["0,015","0,049","0,545","0,7656"], 2, "0,024/(0,02+0,024)=0,545."],
+    ["55% nam, 45% nữ; bệnh nam 10%, nữ 15%. Bị bệnh, P(nam)=?", ["30,77%","44,9%","50%","40%"], 1, "0,055/0,1225=0,449."],
+    ["Chính hãng 70% (lỗi 2%), xách tay 30% (10%). Lỗi, P(xách tay)=?", ["0,6818","0,7656","0,6205","0,6795"], 0, "0,03/0,044=0,6818."],
+    ["Xưởng A 25%, B 35%, C 40%; hỏng 3%,2%,3%. Hỏng, P(do C)=?", ["0,4528","0,3","0,2642","0,5"], 0, "0,012/0,0265=0,4528."]
+  ]},
+  { name: "6. Nâng cao", tip: "Ít nhất 1: 1−P(không). Song song: 1−Π(1−pᵢ). Cỡ mẫu: n≥(u·s/ε)².", qs: [
+    ["Ba xạ thủ p=0,7; 0,8; 0,6. P(ít nhất 1 trúng)=?", ["0,976","0,336","0,024","0,9"], 0, "1−0,3·0,2·0,4=0,976."],
+    ["Bắn trúng p=0,3. Bắn ít nhất mấy viên để P(≥1 trúng)≥0,9?", ["5","6","7","8"], 2, "0,7ⁿ≤0,1 ⇒ n≥6,46 ⇒ n=7."],
+    ["Hai linh kiện song song p=0,9 và 0,8. P(hệ thống chạy)=?", ["0,72","0,98","0,85","0,9"], 1, "1−0,1·0,2=0,98."],
+    ["E(X)=2, V(X)=3. V(3X−1)=?", ["9","27","26","6"], 1, "3²·3=27."],
+    ["ε≤0,1; s=1; u=1,96. Cỡ mẫu tối thiểu n=?", ["384","385","196","39"], 1, "(1,96/0,1)²=384,16 ⇒ n=385."]
+  ]}
+];
+
+let p1Idx = 0, p1List = [], p1Exam = false;
+$('#p1Btns').innerHTML = P1.map((g, i) => `<button data-i="${i}">${g.name}</button>`).join('');
+$('#p1Btns').onclick = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  p1Idx = +i;
+  $('#p1Mode').style.display = 'block';
+  $('#p1Mode').innerHTML = `<b>${P1[p1Idx].name}:</b> <span class="mu">${P1[p1Idx].tip}</span>
+    <div class="pill-bar"><button data-m="0">Ôn tập (hiện đáp án ngay)</button><button data-m="1">Làm kiểm tra (chấm cuối)</button><button data-m="2">Trộn đề</button></div>`;
+  renderP1(P1[p1Idx].qs, false);
+};
+$('#p1Mode').onclick = e => {
+  const m = e.target.dataset.m; if (m === undefined) return;
+  const list = m === '2' ? sh(P1[p1Idx].qs) : P1[p1Idx].qs;
+  renderP1(list, m !== '0');
+};
+function renderP1(list, exam) {
+  p1List = list; p1Exam = exam;
+  let h = list.map((q, i) => `<div class="card"><b>Câu ${i+1}.</b> ${q[0]}
+    ${q[1].map((opt, j) => `<label><input type="radio" name="p1_${i}" value="${j}"> ${'ABCD'[j]}. ${opt}</label>`).join('')}
+    <div class="sol" id="p1s_${i}"><b>Đáp án: ${'ABCD'[q[2]]}.</b> ${q[3]}</div></div>`).join('');
+  if (exam) h += `<button class="btn" id="p1Sub">Nộp bài</button><div id="p1Res"></div>`;
+  $('#p1Body').innerHTML = h;
+  if (!exam) {
+    $('#p1Body').onchange = ev => {
+      if (!ev.target.name) return;
+      const i = +ev.target.name.split('_')[1];
+      markP1(i);
+    };
+  } else {
+    $('#p1Sub').onclick = () => {
+      let sc = 0;
+      p1List.forEach((q, i) => {
+        const c = document.querySelector(`input[name="p1_${i}"]:checked`);
+        if (c && +c.value === q[2]) sc++;
+        markP1(i);
+      });
+      $('#p1Res').innerHTML = `<div class="res-box">Điểm: ${sc}/${p1List.length} (${(sc/p1List.length*10).toFixed(1)}/10)</div>`;
+    };
+  }
+}
+function markP1(i) {
+  const ans = p1List[i][2];
+  document.querySelectorAll(`input[name="p1_${i}"]`).forEach((r, j) => {
+    r.disabled = true;
+    r.parentNode.classList.remove('ok', 'no');
+    if (j === ans) r.parentNode.classList.add('ok');
+    else if (r.checked) r.parentNode.classList.add('no');
+  });
+  $('#p1s_' + i).classList.add('show');
+}
+
+// ================= DỮ LIỆU PHẦN 2: TRẢ LỜI NGẮN (5 MỤC) =================
+const P2 = [
+  { name: "1. Mẫu (x̄, s)", tip: "x̄ = Σxᵢnᵢ/n • s dùng sx trên Casio MENU 6.",
+    rows: [
+      ["Câu 1", "Nước sạch: 1,2,3,4,7,8 (n=100)", "3,82", "1,737"],
+      ["Câu 2", "Khoảng 10–12 … 22–24 (n=400)", "17,02", "2,761"],
+      ["Câu 3", "Thu nhập 10–12 … 22–24 (n=110)", "17,22", "3,676"],
+      ["Câu 4", "Thu nhập 6..11 (n=100)", "8,50", "1,210"],
+      ["Câu 5", "Trọng lượng 0–5 … 30–35 (n=95)", "20,50", "7,488"],
+      ["Câu 7", "Nhu cầu 0–1 … 7–8 (n=400)", "3,62", "1,446"],
+      ["Câu 8", "Vitamin C 5–7 … 15–17 (n=100)", "11,70", "2,533"],
+      ["Câu 10", "Thời gian 14,16,18,20,24 (n=34)", "18,47", "2,596"]
+    ],
+    practice: ["Câu 1: Nhập trung bình mẫu x̄ (n=100)", 3.82, 0.02]
+  },
+  { name: "2. Ước lượng TB", tip: "2 phía: x̄ ± u(α/2)·s/√n • Tối đa: +u(α) • Tối thiểu: −u(α).",
+    rows: [
+      ["1.1", "2 phía 95%, u=1,96", "—", "(4,779; 5,181)"],
+      ["1.2", "Tối đa 90%, u=1,28", "—", "5,111"],
+      ["1.3", "Tối thiểu 95%, u=1,64", "—", "4,812"],
+      ["2.1", "Tối đa 95%, n=95, u=1,64", "—", "21,760"],
+      ["2.3", "2 phía 95%, n=95, u=1,96", "—", "(18,994; 22,006)"],
+      ["3.3", "2 phía 96%, n=400, u=2,05", "—", "(3,472; 3,768)"]
+    ],
+    practice: ["Câu 1.1: Tính sai số ε = 1,96·1,0247/10", 0.2008, 0.005]
+  },
+  { name: "3. Ước lượng tỷ lệ", tip: "f = m/n, ε = u·√(f(1−f)/n).",
+    rows: [
+      ["Câu 1", "n=100, m=31, tối thiểu 95% (u=1,64)", "0,31", "0,234"],
+      ["Câu 2", "n=200, m=12, tối đa 95% (u=1,64)", "0,06", "0,088"],
+      ["Câu 3", "n=200, m=12, 2 phía 95% (u=1,96)", "0,06", "(0,027; 0,093)"],
+      ["Câu 5", "n=100, m=25, tối đa 96% (u=1,75)", "0,25", "0,326"],
+      ["Câu 10", "n=200, m=55, 2 phía 95% (u=1,96)", "0,275", "(0,213; 0,337)"]
+    ],
+    practice: ["Câu 1: Cận dưới tỷ lệ tối thiểu độ tin cậy 95%", 0.234, 0.01]
+  },
+  { name: "4. Kiểm định 1 tham số", tip: "TB: g=(x̄−μ₀)/(s/√n) • Tỷ lệ: g=(f−p₀)/√(p₀(1−p₀)/n).",
+    rows: [
+      ["Câu 3", "f=0,612; p₀=0,58; n=1000", "g =", "2,050"],
+      ["Câu 4", "x̄=3,5; μ₀=4; s=1,243; n=85", "g =", "−3,709"],
+      ["Câu 10", "x̄=20,5; μ₀=20; s=7,4876; n=95", "g =", "0,651"],
+      ["Câu 13", "x̄=15; μ₀=14; s=2,236; n=100", "g =", "4,472"],
+      ["Câu 15", "f=0,775; p₀=0,75; n=200", "g =", "0,816"]
+    ],
+    practice: ["Câu 10: Giá trị quan sát g", 0.651, 0.02]
+  },
+  { name: "5. Kiểm định 2 tham số", tip: "2 TB: g=(x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂).",
+    rows: [
+      ["Câu 14", "n₁=40, x̄₁=52, s₁²=16; n₂=50, x̄₂=49, s₂²=25", "g =", "3,162"],
+      ["Câu 15", "n₁=100, x̄₁=15,5, s₁=2; n₂=100, x̄₂=16,2, s₂=2,5", "g =", "−2,186"],
+      ["Câu 16", "n₁=64, x̄₁=250, s₁=24; n₂=64, x̄₂=242, s₂=32", "g =", "1,600"],
+      ["Câu 17", "n₁=200 (40 cận), n₂=300 (75 cận)", "f gộp =", "0,23"],
+      ["Câu 20", "n₁=400, f₁=0,6; n₂=500, f₂=0,5", "g =", "2,994"]
+    ],
+    practice: ["Câu 14: Giá trị quan sát g", 3.162, 0.02]
+  }
+];
+$('#p2Btns').innerHTML = P2.map((m, i) => `<button data-i="${i}">${m.name}</button>`).join('');
+$('#p2Btns').onclick = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  const d = P2[+i];
+  $('#p2Body').innerHTML = `<div class="card"><b>${d.name}</b><br><span class="mu">Công thức: ${d.tip}</span>
+    <table><thead><tr><th>Câu</th><th>Dữ kiện / Dạng</th><th>Cột 1</th><th>Đáp án</th></tr></thead>
+    <tbody>${d.rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')}</tbody></table>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)">
+      <b>Luyện nhanh:</b> ${d.practice[0]}<br>
+      <input type="text" id="p2in" placeholder="Nhập số"> <button class="btn" id="p2chk">Kiểm tra</button> <span id="p2res"></span>
+    </div></div>`;
+  $('#p2chk').onclick = () => {
+    const ok = Math.abs(pn($('#p2in').value) - d.practice[1]) <= d.practice[2];
+    $('#p2res').innerHTML = ok ? '<span class="tag-ok">✓ Đúng rồi!</span>' : `<span class="tag-no">✗ Chưa đúng (đáp án: ${d.practice[1]})</span>`;
+  };
+};
+
+// ================= DỮ LIỆU PHẦN 3: TỰ LUẬN (10 CÂU) =================
+const P3 = [
+  { g:"A", id:"Câu 1", q:"Qua 3 ngã tư đèn đỏ với p = 0,3; 0,4; 0,1. Tìm bảng phân bố, Mode và thời gian chờ TB (30s/lần).",
+    sol:"P(0)=0,378; P(1)=0,456; P(2)=0,154; P(3)=0,012. Mode: X=1. E(X)=0,8 ⇒ T_TB = 30×0,8 = <b>24 giây</b>.",
+    items:[["P(X=1)",0.456,0.005],["E(X)",0.8,0.01],["Thời gian TB (giây)",24,0.2]] },
+  { g:"A", id:"Câu 2", q:"Ba ô tô độc lập, p hỏng = 0,1; 0,2; 0,15. Chi phí: 1 xe 5tr, 2 xe 20tr, 3 xe 60tr.",
+    sol:"P(0)=0,612; P(1)=0,329; P(2)=0,056; P(3)=0,003. P(X≥2)=0,059. E(X)=0,45. Chi phí TB = <b>2,945 triệu</b>.",
+    items:[["P(X≥2)",0.059,0.002],["E(X)",0.45,0.005],["Chi phí TB (triệu)",2.945,0.01]] },
+  { g:"A", id:"Câu 3", q:"Ba bộ phận độc lập, p hỏng = 0,4; 0,2; 0,3. Chi phí: 1 bp 10tr, 2 bp 30tr, 3 bp 100tr.",
+    sol:"P(0)=0,336; P(1)=0,452; P(2)=0,188; P(3)=0,024. P(X≤2)=0,976. E(X)=0,9. Chi phí TB = <b>12,56 triệu</b>.",
+    items:[["P(X≤2)",0.976,0.002],["E(X)",0.9,0.01],["Chi phí TB (triệu)",12.56,0.02]] },
+  { g:"B", id:"Câu 4", q:"f(x)=kx²(1−x) trên [0,1]. Tìm k, P(X>0,8) và E(X).",
+    sol:"∫₀¹(x²−x³)dx=1/12 ⇒ <b>k=12</b>. P(X>0,8)=<b>0,1808</b>. E(X)=<b>0,6</b>.",
+    items:[["k",12,0.01],["P(X>0,8)",0.1808,0.003],["E(X)",0.6,0.005]] },
+  { g:"B", id:"Câu 5", q:"f(x)=p(50−x) trên (0;50). Tìm p, P(X≤15) và E(X).",
+    sol:"1250p=1 ⇒ <b>p=0,0008</b>. P(X≤15)=<b>0,51</b>. E(X)=<b>16,67</b>.",
+    items:[["p",0.0008,0.0001],["P(X≤15)",0.51,0.005],["E(X)",16.67,0.05]] },
+  { g:"B", id:"Câu 6", q:"f(x)=cx²(10−x) trên (0,10). Tìm c, E(X) và P(đúng 5/9 lần X∈(0,5)).",
+    sol:"<b>c=0,0012</b>. E(X)=<b>6</b>. p=P(0&lt;X&lt;5)=0,3125 ⇒ Bernoulli ≈ <b>0,0839</b>.",
+    items:[["c",0.0012,0.0001],["E(X)",6,0.02],["P(đúng 5/9)",0.0839,0.003]] },
+  { g:"B", id:"Câu 7", q:"f(x)=kx(30−x) trên (0;30). Tìm k, P(X≤10) và E(X).",
+    sol:"<b>k=1/4500≈0,000222</b>. P(X≤10)=<b>0,2593</b>. E(X)=<b>15</b>.",
+    items:[["k",0.000222,0.00002],["P(X≤10)",0.2593,0.003],["E(X)",15,0.05]] },
+  { g:"B", id:"Câu 8", q:"f(x)=6x(k−x) trên [0,1]. Tìm k, E(X), σ và P(đúng 2/10 máy hỏng trước 0,5 năm).",
+    sol:"<b>k=1</b>. E(X)=<b>0,5</b>, σ≈<b>0,2236</b>. p=0,5 ⇒ P=<b>0,0439</b>.",
+    items:[["k",1,0.002],["E(X)",0.5,0.005],["σ",0.2236,0.005],["P(2/10)",0.0439,0.002]] },
+  { g:"B", id:"Câu 9", q:"f(x)=k(10−x)² trên [0,10]. Tìm k, E(X), σ và P(≥5/6 lần ∈(1,2)).",
+    sol:"<b>k=0,003</b>. E(X)=<b>2,5</b>, σ≈<b>1,9365</b>. p=0,217 ⇒ P(≥5)≈<b>0,00237</b>.",
+    items:[["k",0.003,0.0001],["E(X)",2.5,0.01],["σ",1.9365,0.01],["p=P(1<X<2)",0.217,0.005]] },
+  { g:"B", id:"Câu 10", q:"f(x)=kx²(1−x) trên [0,1]. Tìm k, E(X), σ và P(≤2/5 lần ∈(0,3;0,7)).",
+    sol:"<b>k=12</b>. E(X)=<b>0,6</b>, σ=<b>0,2</b>. p=0,568 ⇒ P(≤2)≈<b>0,3756</b>.",
+    items:[["k",12,0.01],["E(X)",0.6,0.005],["σ",0.2,0.005],["p=P(0,3<X<0,7)",0.568,0.005]] }
+];
+$('#p3A').innerHTML = P3.map((x, i) => x.g === 'A' ? `<button data-i="${i}">${x.id}</button>` : '').join('');
+$('#p3B').innerHTML = P3.map((x, i) => x.g === 'B' ? `<button data-i="${i}">${x.id}</button>` : '').join('');
+const openP3 = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  const d = P3[+i];
+  $('#p3Body').innerHTML = `<div class="card"><b>${d.id}:</b> ${d.q}
+    ${d.items.map((it, j) => `<div style="margin:8px 0"><b>${it[0]}:</b> <input type="text" id="p3a_${j}" placeholder="Nhập số"> <span id="p3r_${j}"></span></div>`).join('')}
+    <div class="pill-bar"><button class="btn" id="p3chk">Chấm điểm</button><button id="p3show">Hiện lời giải</button></div>
+    <div class="sol" id="p3sol">${d.sol}</div></div>`;
+  $('#p3chk').onclick = () => {
+    d.items.forEach((it, j) => {
+      const ok = Math.abs(pn($('#p3a_' + j).value) - it[1]) <= it[2];
+      $('#p3r_' + j).innerHTML = ok ? '<span class="tag-ok">✓ Đúng</span>' : `<span class="tag-no">✗ Sai (ĐA: ${it[1]})</span>`;
+    });
+    $('#p3sol').classList.add('show');
+  };
+  $('#p3show').onclick = () => $('#p3sol').classList.toggle('show');
+};
+$('#p3A').onclick = openP3;
+$('#p3B').onclick = openP3;
+
+// ================= TRỘN ĐỀ 60 PHÚT =================
+let tmr = null;
+function startTimer() {
+  clearInterval(tmr);
+  let sec = 3600;
+  tmr = setInterval(() => {
+    sec--; if (sec <= 0) { clearInterval(tmr); $('#clock').textContent = '00:00'; return; }
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    $('#clock').textContent = `${m}:${s}`;
+  }, 1000);
+}
+function makeMix() {
+  startTimer();
+  const qs = sh(P1.flatMap(g => g.qs)).slice(0, 8);
+  const s2 = P2[Math.floor(Math.random() * P2.length)];
+  const e3 = P3[Math.floor(Math.random() * P3.length)];
+  $('#mixBody').innerHTML =
+    `<h2>Phần 1: 8 câu Trắc nghiệm</h2>` +
+    qs.map((q, i) => `<div class="card"><b>Câu ${i+1}.</b> ${q[0]}
+      ${q[1].map((o, j) => `<label><input type="radio" name="mx_${i}" value="${j}"> ${'ABCD'[j]}. ${o}</label>`).join('')}
+      <div class="sol" id="mxs_${i}"><b>Đáp án: ${'ABCD'[q[2]]}.</b> ${q[3]}</div></div>`).join('') +
+    `<h2>Phần 2: Trả lời ngắn (${s2.name})</h2>
+     <div class="card">${s2.practice[0]}<br><span class="mu">Đáp án tham khảo: <b>${s2.practice[1]}</b> (${s2.tip})</span></div>` +
+    `<h2>Phần 3: Tự luận (${e3.id})</h2>
+     <div class="card"><p>${e3.q}</p><button onclick="this.nextElementSibling.classList.toggle('show')">Hiện đáp án</button><div class="sol">${e3.sol}</div></div>` +
+    `<button class="btn" id="mxSub">Chấm phần trắc nghiệm</button><div id="mxRes"></div>`;
+  $('#mxSub').onclick = () => {
+    let sc = 0;
+    qs.forEach((q, i) => {
+      const c = document.querySelector(`input[name="mx_${i}"]:checked`);
+      document.querySelectorAll(`input[name="mx_${i}"]`).forEach((r, j) => {
+        r.disabled = true;
+        if (j === q[2]) r.parentNode.classList.add('ok');
+        else if (r.checked) r.parentNode.classList.add('no');
+      });
+      if (c && +c.value === q[2]) sc++;
+      $('#mxs_' + i).classList.add('show');
+    });
+    $('#mxRes').innerHTML = `<div class="res-box">Trắc nghiệm đúng: ${sc}/8 câu (${(sc/8*10).toFixed(1)}/10)</div>`;
+  };
+}
+$('#newMix').onclick = makeMix;
+</script>
+</body>
+</html>
+Displaying index.html.

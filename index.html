@@ -5,7 +5,7 @@ To exit full screen, press esc
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Đề cương XSTK (MAS707) — Đầy đủ 100%</title>
+<title>Đề cương XSTK (MAS707) — Đầy đủ 100% (Tự luận có ô làm + giải chi tiết)</title>
 <style>
   :root {
     --bg: #f3f6fb; --surface: #ffffff; --surface-2: #edf1f8;
@@ -48,12 +48,14 @@ To exit full screen, press esc
   label:hover { background: var(--surface-2); }
   label.ok { background: var(--ok-bg); border-color: var(--ok); }
   label.no { background: var(--no-bg); border-color: var(--no); }
-  .sol { display: none; background: var(--surface-2); border-left: 4px solid var(--ac); padding: 9px 12px; margin-top: 8px; border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+  .sol { display: none; background: var(--surface-2); border-left: 4px solid var(--ac); padding: 12px 14px; margin-top: 10px; border-radius: 0 8px 8px 0; font-size: 0.93rem; line-height: 1.65; }
   .sol.show { display: block; }
-  .casio { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 7px 10px; margin-top: 6px; border-radius: 0 8px 8px 0; font-size: 0.88rem; }
-  code { background: var(--ac-soft); color: var(--ac); padding: 1px 5px; border-radius: 5px; font-weight: 600; font-size: 0.9em; }
+  .sol .step { margin: 8px 0; padding-bottom: 6px; border-bottom: 1px dashed var(--bd); }
+  .sol .step:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .casio { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 8px 11px; margin-top: 8px; border-radius: 0 8px 8px 0; font-size: 0.88rem; }
+  code { background: var(--ac-soft); color: var(--ac); padding: 1px 6px; border-radius: 5px; font-weight: 600; font-size: 0.9em; }
   .mu { color: var(--mu); font-size: 0.88rem; }
-  input[type="text"] { background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 7px; padding: 6px 9px; font: inherit; width: 13em; max-width: 100%; }
+  input[type="text"] { background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 7px; padding: 6px 9px; font: inherit; width: 12em; max-width: 100%; }
   .tag-ok { color: var(--ok); font-weight: 600; }
   .tag-no { color: var(--no); font-weight: 600; }
   .res-box { background: var(--ac-soft); border: 1px solid var(--ac); border-radius: var(--radius); padding: 10px 14px; font-weight: 700; margin: 10px 0; }
@@ -63,6 +65,7 @@ To exit full screen, press esc
   th { background: var(--surface-2); }
   .timer { font-weight: 700; font-size: 1.05rem; color: var(--ac); background: var(--ac-soft); padding: 4px 10px; border-radius: 8px; }
   .sub-q { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--bd); }
+  .work-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@ To exit full screen, press esc
   <div class="head-in">
     <div class="brand">
       <h1>Đề cương XSTK (MAS707) — Đầy đủ 100%</h1>
-      <p>Phần 1: 70 câu TN • Phần 2: 64 câu TLN (nộp mới hiện ĐA) • Phần 3: 10 câu Tự luận • Casio fx-580VN X</p>
+      <p>Phần 1: 70 câu TN • Phần 2: 64 câu TLN • Phần 3: 10 câu Tự luận (tự làm + công thức &amp; giải chi tiết)</p>
     </div>
     <button id="themeBtn">🌙 Tối</button>
   </div>
@@ -167,7 +170,8 @@ To exit full screen, press esc
   <!-- TAB PHẦN 3 -->
   <section id="t-p3">
     <div class="card">
-      <h2 style="margin-top:0">PHẦN 3: TỰ LUẬN (Đủ 10 câu đề cương)</h2>
+      <h2 style="margin-top:0">PHẦN 3: TỰ LUẬN (Đủ 10 câu đề cương — Tự làm từng ý &amp; Xem công thức giải chi tiết)</h2>
+      <p class="mu" style="margin:0 0 6px">Tự tính và nhập kết quả vào từng ô bên dưới, sau đó bấm <b>"Chấm bài &amp; Hiện lời giải chi tiết"</b> để xem công thức và từng bước giải.</p>
       <div class="pill-bar" id="p3Btns"></div>
     </div>
     <div id="p3Body"></div>
@@ -178,7 +182,7 @@ To exit full screen, press esc
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
         <h2 style="margin:0">Đề thi thử trộn ngẫu nhiên</h2>
-        <p class="mu" style="margin:2px 0 0">8 câu Trắc nghiệm + 1 câu Trả lời ngắn + 1 câu Tự luận</p>
+        <p class="mu" style="margin:2px 0 0">8 câu Trắc nghiệm + 1 câu Tự luận (có ô tự làm và lời giải chi tiết)</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="timer" id="clock">60:00</span>
@@ -473,25 +477,245 @@ $('#p2Btns').onclick = e => {
   };
 };
 
-// ================= PHẦN 3: 10 CÂU TỰ LUẬN ĐẦY ĐỦ =================
+// ================= PHẦN 3: 10 CÂU TỰ LUẬN ĐẦY ĐỦ (TỰ LÀM + CÔNG THỨC CHI TIẾT) =================
 const P3 = [
-  { id:"Câu 1", q:"Một người đi từ nhà đến cơ quan phải qua 3 ngã tư. Xác suất gặp đèn đỏ ở các ngã tư tương ứng là 0,3; 0,4 và 0,1. 1) Lập bảng phân bố. 2) Số đèn đỏ có khả năng gặp nhất? 3) Thời gian TB phải đợi (30s/lần).", sol:"P(0)=0,378; P(1)=0,456; P(2)=0,154; P(3)=0,012. Mode: <b>X=1</b>. E(X)=0,8 ⇒ T_TB = 30×0,8 = <b>24 giây</b>." },
-  { id:"Câu 2", q:"Một phân xưởng gồm 3 ô tô hoạt động độc lập, xác suất hỏng: 0,1; 0,2; 0,15. 1) Lập bảng phân bố. 2) P(≥2 xe hỏng). 3) Số xe hỏng TB. 4) Chi phí: 1 xe 5tr, 2 xe 20tr, 3 xe 60tr. Tính chi phí TB.", sol:"P(0)=0,612; P(1)=0,329; P(2)=0,056; P(3)=0,003. P(X≥2)=<b>0,059</b>. E(X)=<b>0,45</b>. Chi phí TB = <b>2,945 triệu</b>." },
-  { id:"Câu 3", q:"Thiết bị gồm 3 bộ phận độc lập, p hỏng: 0,4; 0,2; 0,3. 1) Lập bảng phân phối. 2) Số bộ phận hỏng TB. 3) P(≤2 bộ phận hỏng). 4) Chi phí: 1 bp 10tr, 2 bp 30tr, 3 bp 100tr. Tính chi phí TB.", sol:"P(0)=0,336; P(1)=0,452; P(2)=0,188; P(3)=0,024. E(X)=<b>0,9</b>. P(X≤2)=<b>0,976</b>. Chi phí TB = <b>12,56 triệu</b>." },
-  { id:"Câu 4", q:"f(x) = kx²(1−x) khi x∈[0,1]; 0 khi khác. 1) Tìm k. 2) P(X > 0,8). 3) Tính E(X).", sol:"<b>k = 12</b>. P(X>0,8) = <b>0,1808</b>. E(X) = <b>0,6</b>." },
-  { id:"Câu 5", q:"f(x) = p(50−x) khi x∈(0;50); 0 khi khác. 1) Xác định p. 2) P(X ≤ 15). 3) Tính nhu cầu TB.", sol:"<b>p = 0,0008</b>. P(X≤15) = <b>0,51</b>. E(X) = <b>16,67</b>." },
-  { id:"Câu 6", q:"f(x) = cx²(10−x) khi x∈(0,10); 0 khi khác. 1) Xác định c. 2) Tính E(X). 3) P(trong 9 phép thử có 5 lần X∈(0,5)).", sol:"<b>c = 0,0012</b>. E(X) = <b>6</b>. p=P(0&lt;X&lt;5)=0,3125 ⇒ Bernoulli = <b>0,0839</b>." },
-  { id:"Câu 7", q:"f(x) = kx(30−x) khi x∈(0;30); 0 khi khác. 1) Tìm k. 2) P(X ≤ 10). 3) Tính nhu cầu TB.", sol:"<b>k = 1/4500 ≈ 0,000222</b>. P(X≤10) = <b>0,2593</b>. E(X) = <b>15</b>." },
-  { id:"Câu 8", q:"f(x) = 6x(k−x) khi x∈[0,1]; 0 khi khác. a) Xác định k. b) Tính E(X) và σ. c) P(mua 10 máy có 2 máy hỏng trước 6 tháng = 0,5 năm).", sol:"<b>k = 1</b>. E(X) = <b>0,5</b>, σ ≈ <b>0,2236</b>. p=0,5 ⇒ P(2/10) = <b>0,0439</b>." },
-  { id:"Câu 9", q:"f(x) = k(10−x)² khi x∈[0,10]; 0 khi khác. a) Xác định k. b) Tính E(X) và σ. c) P(6 lần có ít nhất 5 lần ∈(1,2)).", sol:"<b>k = 0,003</b>. E(X) = <b>2,5</b>, σ ≈ <b>1,9365</b>. p=0,217 ⇒ P(≥5) ≈ <b>0,00237</b>." },
-  { id:"Câu 10", q:"f(x) = kx²(1−x) khi x∈[0,1]; 0 khi khác. a) Xác định k. b) Tính E(X) và σ. c) P(5 phép thử có không quá 2 lần ∈(0,3;0,7)).", sol:"<b>k = 12</b>. E(X) = <b>0,6</b>, σ = <b>0,2</b>. p=0,568 ⇒ P(≤2) ≈ <b>0,3756</b>." }
+  {
+    id: "Câu 1",
+    q: "Một người đi từ nhà đến cơ quan phải qua 3 ngã tư. Xác suất để người đó gặp đèn đỏ ở các ngã tư tương ứng là 0,3; 0,4 và 0,1.<br>1) Lập bảng phân bố xác suất cho số lần gặp đèn đỏ.<br>2) Số đèn đỏ người đó có khả năng gặp nhất là bao nhiêu?<br>3) Hãy tìm thời gian trung bình người đó phải đợi trên đường vì chờ đèn đỏ, biết mỗi lần gặp đèn đỏ phải chờ trung bình 30 giây.",
+    inputs: [
+      { label: "1) P(X = 0)", ans: 0.378, tol: 0.005, hint: "0,378" },
+      { label: "1) P(X = 1)", ans: 0.456, tol: 0.005, hint: "0,456" },
+      { label: "1) P(X = 2)", ans: 0.154, tol: 0.005, hint: "0,154" },
+      { label: "1) P(X = 3)", ans: 0.012, tol: 0.005, hint: "0,012" },
+      { label: "2) Số đèn đỏ có khả năng gặp nhất (Mode)", ans: 1, tol: 0.01, hint: "1" },
+      { label: "3) Thời gian chờ trung bình (giây)", ans: 24, tol: 0.2, hint: "24" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Lập bảng phân bố xác suất của X:</b><br>
+      Gọi A₁, A₂, A₃ là biến cố gặp đèn đỏ ở ngã tư 1, 2, 3. Ta có:<br>
+      <code>P(A₁)=0,3 ⇒ P(Ā₁)=0,7</code>; <code>P(A₂)=0,4 ⇒ P(Ā₂)=0,6</code>; <code>P(A₃)=0,1 ⇒ P(Ā₃)=0,9</code>.<br>
+      • <code>P(X=0) = P(Ā₁Ā₂Ā₃) = 0,7 × 0,6 × 0,9 = <b>0,378</b></code><br>
+      • <code>P(X=1) = 0,3·0,6·0,9 + 0,7·0,4·0,9 + 0,7·0,6·0,1 = 0,162 + 0,252 + 0,042 = <b>0,456</b></code><br>
+      • <code>P(X=2) = 0,3·0,4·0,9 + 0,3·0,6·0,1 + 0,7·0,4·0,1 = 0,108 + 0,018 + 0,028 = <b>0,154</b></code><br>
+      • <code>P(X=3) = P(A₁A₂A₃) = 0,3 × 0,4 × 0,1 = <b>0,012</b></code><br>
+      <i>Kiểm tra tổng: 0,378 + 0,456 + 0,154 + 0,012 = 1 (đúng).</i></div>
+      <div class="step"><b>Bước 2 — Số đèn đỏ có khả năng gặp nhất (Mode):</b><br>
+      So sánh các xác suất trong bảng: <code>P(X=1) = 0,456</code> là lớn nhất ⇒ <b>Mode(X) = 1</b> (người đó có khả năng gặp <b>1 đèn đỏ</b> nhất).</div>
+      <div class="step"><b>Bước 3 — Thời gian trung bình phải đợi:</b><br>
+      Số đèn đỏ trung bình: <code>E(X) = Σ xᵢ·pᵢ = 0·0,378 + 1·0,456 + 2·0,154 + 3·0,012 = <b>0,8</b></code> (hoặc dùng tính chất: <code>E(X) = 0,3 + 0,4 + 0,1 = 0,8</code>).<br>
+      Thời gian chờ trung bình: <code>E(T) = 30 · E(X) = 30 × 0,8 = <b>24 giây</b></code>.</div>`
+  },
+  {
+    id: "Câu 2",
+    q: "Một phân xưởng gồm 3 ô tô hoạt động độc lập. Xác suất để ô tô bị hỏng tương ứng là 0,1; 0,2 và 0,15.<br>1) Lập bảng phân bố xác suất cho số ô tô bị hỏng.<br>2) Tìm xác suất để ít nhất có 2 ô tô bị hỏng.<br>3) Tìm số xe bị hỏng trung bình.<br>4) Chi phí sửa chữa: 1 xe hỏng = 5 triệu; 2 xe = 20 triệu; 3 xe = 60 triệu; 0 xe = 0. Tính chi phí sửa chữa trung bình.",
+    inputs: [
+      { label: "1) P(X = 0)", ans: 0.612, tol: 0.005, hint: "0,612" },
+      { label: "1) P(X = 1)", ans: 0.329, tol: 0.005, hint: "0,329" },
+      { label: "1) P(X = 2)", ans: 0.056, tol: 0.005, hint: "0,056" },
+      { label: "1) P(X = 3)", ans: 0.003, tol: 0.002, hint: "0,003" },
+      { label: "2) P(X ≥ 2)", ans: 0.059, tol: 0.005, hint: "0,059" },
+      { label: "3) E(X) (số xe hỏng TB)", ans: 0.45, tol: 0.01, hint: "0,45" },
+      { label: "4) Chi phí TB (triệu đồng)", ans: 2.945, tol: 0.02, hint: "2,945" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Lập bảng phân bố xác suất:</b><br>
+      <code>q₁ = 0,9; q₂ = 0,8; q₃ = 0,85</code>.<br>
+      • <code>P(X=0) = 0,9·0,8·0,85 = <b>0,612</b></code><br>
+      • <code>P(X=1) = 0,1·0,8·0,85 + 0,9·0,2·0,85 + 0,9·0,8·0,15 = 0,068 + 0,153 + 0,108 = <b>0,329</b></code><br>
+      • <code>P(X=2) = 0,1·0,2·0,85 + 0,1·0,8·0,15 + 0,9·0,2·0,15 = 0,017 + 0,012 + 0,027 = <b>0,056</b></code><br>
+      • <code>P(X=3) = 0,1·0,2·0,15 = <b>0,003</b></code></div>
+      <div class="step"><b>Bước 2 — Xác suất ít nhất 2 ô tô bị hỏng:</b><br>
+      <code>P(X ≥ 2) = P(X=2) + P(X=3) = 0,056 + 0,003 = <b>0,059</b></code>.</div>
+      <div class="step"><b>Bước 3 — Số xe bị hỏng trung bình:</b><br>
+      <code>E(X) = 0·0,612 + 1·0,329 + 2·0,056 + 3·0,003 = <b>0,45</b></code> (hoặc <code>0,1+0,2+0,15 = 0,45</code>).</div>
+      <div class="step"><b>Bước 4 — Chi phí sửa chữa trung bình:</b><br>
+      <code>E(C) = Σ cᵢ·pᵢ = 0·0,612 + 5·0,329 + 20·0,056 + 60·0,003 = 1,645 + 1,12 + 0,18 = <b>2,945 triệu đồng</b></code>.</div>`
+  },
+  {
+    id: "Câu 3",
+    q: "Một thiết bị gồm 3 bộ phận hoạt động độc lập. Xác suất hỏng của từng bộ phận tương ứng là 0,4; 0,2 và 0,3.<br>1) Lập bảng phân phối xác suất của số bộ phận bị hỏng X.<br>2) Tìm số bộ phận bị hỏng trung bình.<br>3) Tính xác suất có không quá 2 bộ phận bị hỏng.<br>4) Chi phí sửa chữa: 1 bộ phận = 10 triệu; 2 = 30 triệu; 3 = 100 triệu; 0 = 0. Tính chi phí trung bình.",
+    inputs: [
+      { label: "1) P(X = 0)", ans: 0.336, tol: 0.005, hint: "0,336" },
+      { label: "1) P(X = 1)", ans: 0.452, tol: 0.005, hint: "0,452" },
+      { label: "1) P(X = 2)", ans: 0.188, tol: 0.005, hint: "0,188" },
+      { label: "1) P(X = 3)", ans: 0.024, tol: 0.005, hint: "0,024" },
+      { label: "2) E(X)", ans: 0.9, tol: 0.01, hint: "0,9" },
+      { label: "3) P(X ≤ 2)", ans: 0.976, tol: 0.005, hint: "0,976" },
+      { label: "4) Chi phí TB (triệu đồng)", ans: 12.56, tol: 0.05, hint: "12,56" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Lập bảng phân phối xác suất:</b><br>
+      <code>q₁ = 0,6; q₂ = 0,8; q₃ = 0,7</code>.<br>
+      • <code>P(X=0) = 0,6·0,8·0,7 = <b>0,336</b></code><br>
+      • <code>P(X=1) = 0,4·0,8·0,7 + 0,6·0,2·0,7 + 0,6·0,8·0,3 = 0,224 + 0,084 + 0,144 = <b>0,452</b></code><br>
+      • <code>P(X=2) = 0,4·0,2·0,7 + 0,4·0,8·0,3 + 0,6·0,2·0,3 = 0,056 + 0,096 + 0,036 = <b>0,188</b></code><br>
+      • <code>P(X=3) = 0,4·0,2·0,3 = <b>0,024</b></code></div>
+      <div class="step"><b>Bước 2 — Số bộ phận hỏng trung bình:</b> <code>E(X) = 0,4 + 0,2 + 0,3 = <b>0,9</b></code>.</div>
+      <div class="step"><b>Bước 3 — Không quá 2 bộ phận hỏng:</b> <code>P(X ≤ 2) = 1 − P(X=3) = 1 − 0,024 = <b>0,976</b></code>.</div>
+      <div class="step"><b>Bước 4 — Chi phí sửa chữa TB:</b> <code>E(C) = 10·0,452 + 30·0,188 + 100·0,024 = 4,52 + 5,64 + 2,4 = <b>12,56 triệu đồng</b></code>.</div>`
+  },
+  {
+    id: "Câu 4",
+    q: "Cho biến ngẫu nhiên liên tục có hàm mật độ: <code>f(x) = k·x²(1−x)</code> khi x ∈ [0,1]; <code>0</code> khi x ∉ [0,1].<br>1) Tìm tham số k.<br>2) Tính xác suất để có trên 80% người dân đi khám bệnh (tức P(X &gt; 0,8)).<br>3) Tính tỷ lệ trung bình E(X).",
+    inputs: [
+      { label: "1) Tìm k", ans: 12, tol: 0.05, hint: "12" },
+      { label: "2) P(X > 0,8)", ans: 0.1808, tol: 0.005, hint: "0,1808" },
+      { label: "3) E(X)", ans: 0.6, tol: 0.01, hint: "0,6" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Tìm k:</b> Dùng điều kiện chuẩn hóa <code>∫₀¹ f(x)dx = 1</code>.<br>
+      <code>∫₀¹ k(x² − x³)dx = k [x³/3 − x⁴/4]₀¹ = k·(1/12) = 1 ⇒ <b>k = 12</b></code>.</div>
+      <div class="step"><b>Bước 2 — Tính P(X &gt; 0,8):</b><br>
+      <code>P(X &gt; 0,8) = ∫₀.₈¹ 12(x² − x³)dx = [4x³ − 3x⁴]₀.₈¹ = (4 − 3) − (4·0,512 − 3·0,4096) = 1 − 0,8192 = <b>0,1808</b></code>.</div>
+      <div class="step"><b>Bước 3 — Tính kỳ vọng E(X):</b><br>
+      <code>E(X) = ∫₀¹ x·12(x² − x³)dx = 12 ∫₀¹ (x³ − x⁴)dx = 12(1/4 − 1/5) = 12/20 = <b>0,6</b></code>.</div>
+      <div class="casio">🧮 <b>Casio:</b> Bấm <code>∫₀¹ (x²(1−x))dx</code> = 1/12 ⇒ k=12. Bấm <code>12∫₀.₈¹ (x²(1−x))dx</code> ra ngay <b>0,1808</b>.</div>`
+  },
+  {
+    id: "Câu 5",
+    q: "Hàm mật độ: <code>f(x) = p(50−x)</code> khi x ∈ (0;50); <code>0</code> khi khác.<br>1) Xác định tham số p.<br>2) Tìm xác suất P(X ≤ 15).<br>3) Tính nhu cầu trung bình E(X).",
+    inputs: [
+      { label: "1) Tìm p", ans: 0.0008, tol: 0.0001, hint: "0,0008 (hoặc 1/1250)" },
+      { label: "2) P(X ≤ 15)", ans: 0.51, tol: 0.005, hint: "0,51" },
+      { label: "3) E(X)", ans: 16.67, tol: 0.05, hint: "16,67 (hoặc 50/3)" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Tìm p:</b> <code>∫₀⁵⁰ p(50−x)dx = p[50x − x²/2]₀⁵⁰ = p·1250 = 1 ⇒ <b>p = 1/1250 = 0,0008</b></code>.</div>
+      <div class="step"><b>Bước 2 — Tính P(X ≤ 15):</b><br>
+      <code>P(X ≤ 15) = (1/1250) ∫₀¹⁵ (50−x)dx = (1/1250)[50·15 − 15²/2] = 637,5 / 1250 = <b>0,51</b></code>.</div>
+      <div class="step"><b>Bước 3 — Tính E(X):</b><br>
+      <code>E(X) = (1/1250) ∫₀⁵⁰ x(50−x)dx = (1/1250)[25x² − x³/3]₀⁵⁰ = (50/3) ≈ <b>16,67</b></code>.</div>`
+  },
+  {
+    id: "Câu 6",
+    q: "Hàm mật độ: <code>f(x) = c·x²(10−x)</code> khi x ∈ (0,10); <code>0</code> khi khác.<br>1) Xác định tham số c.<br>2) Tính kỳ vọng E(X).<br>3) Tính xác suất để khi tiến hành 9 phép thử có 5 lần X nhận giá trị trong khoảng (0,5).",
+    inputs: [
+      { label: "1) Tìm c", ans: 0.0012, tol: 0.0001, hint: "0,0012" },
+      { label: "2) E(X)", ans: 6, tol: 0.05, hint: "6" },
+      { label: "3) P(k=5 trong 9 lần)", ans: 0.0839, tol: 0.005, hint: "0,0839" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Tìm c:</b> <code>∫₀¹⁰ c(10x² − x³)dx = c[10x³/3 − x⁴/4]₀¹⁰ = c·(2500/3) = 1 ⇒ <b>c = 3/2500 = 0,0012</b></code>.</div>
+      <div class="step"><b>Bước 2 — Tính E(X):</b> <code>E(X) = 0,0012 ∫₀¹⁰ (10x³ − x⁴)dx = 0,0012 · 5000 = <b>6</b></code>.</div>
+      <div class="step"><b>Bước 3 — Xác suất Bernoulli:</b><br>
+      • Tính <code>p = P(0 &lt; X &lt; 5) = 0,0012 ∫₀⁵ (10x² − x³)dx = <b>0,3125</b></code>.<br>
+      • Áp dụng Bernoulli (n=9, k=5): <code>P(5) = C(9,5)·0,3125⁵·(1−0,3125)⁴ ≈ <b>0,0839</b></code>.</div>`
+  },
+  {
+    id: "Câu 7",
+    q: "Hàm mật độ: <code>f(x) = k·x(30−x)</code> khi x ∈ (0;30); <code>0</code> khi khác.<br>1) Tìm k.<br>2) Tính P(X ≤ 10).<br>3) Tính nhu cầu trung bình E(X).",
+    inputs: [
+      { label: "1) Tìm k (dạng phân số hoặc thập phân)", ans: 1/4500, tol: 0.00005, hint: "1/4500 ≈ 0,000222" },
+      { label: "2) P(X ≤ 10)", ans: 0.2593, tol: 0.005, hint: "0,2593" },
+      { label: "3) E(X)", ans: 15, tol: 0.05, hint: "15" }
+    ],
+    sol: `
+      <div class="step"><b>Bước 1 — Tìm k:</b> <code>∫₀³⁰ k(30x − x²)dx = k[15x² − x³/3]₀³⁰ = k·4500 = 1 ⇒ <b>k = 1/4500 ≈ 0,000222</b></code>.</div>
+      <div class="step"><b>Bước 2 — Tính P(X ≤ 10):</b> <code>P(X ≤ 10) = (1/4500) ∫₀¹⁰ (30x − x²)dx = (1/4500)·(3500/3) = 7/27 ≈ <b>0,2593</b></code>.</div>
+      <div class="step"><b>Bước 3 — Tính E(X):</b> Hàm đối xứng quanh x=15 nên <code>E(X) = <b>15</b></code> (kiểm tra: <code>(1/4500)∫₀³⁰ x(30x−x²)dx = 15</code>).</div>`
+  },
+  {
+    id: "Câu 8",
+    q: "Tuổi thọ máy có hàm mật độ: <code>f(x) = 6x(k−x)</code> khi x ∈ [0,1]; <code>0</code> khi khác.<br>a) Xác định k.<br>b) Tính tuổi thọ trung bình E(X) và độ lệch chuẩn σ.<br>c) Tính xác suất mua 10 máy thì có 2 máy bị hỏng trước 6 tháng (0,5 năm).",
+    inputs: [
+      { label: "a) Tìm k", ans: 1, tol: 0.01, hint: "1" },
+      { label: "b) E(X)", ans: 0.5, tol: 0.01, hint: "0,5" },
+      { label: "b) σ(X)", ans: 0.2236, tol: 0.005, hint: "0,2236" },
+      { label: "c) P(2/10 máy hỏng)", ans: 0.0439, tol: 0.005, hint: "0,0439" }
+    ],
+    sol: `
+      <div class="step"><b>Bước a — Tìm k:</b> <code>∫₀¹ 6x(k−x)dx = [3kx² − 2x³]₀¹ = 3k − 2 = 1 ⇒ <b>k = 1</b></code>.</div>
+      <div class="step"><b>Bước b — E(X) và σ(X):</b><br>
+      • <code>E(X) = ∫₀¹ 6x²(1−x)dx = <b>0,5</b></code>.<br>
+      • <code>E(X²) = ∫₀¹ 6x³(1−x)dx = 0,3</code>.<br>
+      • <code>V(X) = E(X²) − [E(X)]² = 0,3 − 0,25 = 0,05 ⇒ σ = √0,05 ≈ <b>0,2236</b></code>.</div>
+      <div class="step"><b>Bước c — Xác suất Bernoulli:</b><br>
+      <code>p = P(X &lt; 0,5) = ∫₀⁰.⁵ 6x(1−x)dx = <b>0,5</b></code>.<br>
+      <code>P(2/10) = C(10,2)·0,5²·0,5⁸ = 45/1024 ≈ <b>0,0439</b></code>.</div>`
+  },
+  {
+    id: "Câu 9",
+    q: "Thời gian (phút) khôi phục hệ thống: <code>f(x) = k(10−x)²</code> khi x ∈ [0,10]; <code>0</code> khi khác.<br>a) Xác định k.<br>b) Tính E(X) và σ.<br>c) Tính xác suất trong 6 lần khôi phục có ít nhất 5 lần thời gian trong khoảng (1; 2) phút.",
+    inputs: [
+      { label: "a) Tìm k", ans: 0.003, tol: 0.0002, hint: "0,003" },
+      { label: "b) E(X)", ans: 2.5, tol: 0.02, hint: "2,5" },
+      { label: "b) σ(X)", ans: 1.9365, tol: 0.02, hint: "1,9365" },
+      { label: "c) P(≥5 trong 6 lần)", ans: 0.00237, tol: 0.0005, hint: "0,00237" }
+    ],
+    sol: `
+      <div class="step"><b>Bước a — Tìm k:</b> <code>∫₀¹⁰ k(10−x)²dx = k[−(10−x)³/3]₀¹⁰ = k·(1000/3) = 1 ⇒ <b>k = 3/1000 = 0,003</b></code>.</div>
+      <div class="step"><b>Bước b — E(X) và σ(X):</b><br>
+      • <code>E(X) = 0,003 ∫₀¹⁰ x(10−x)²dx = <b>2,5</b></code>.<br>
+      • <code>E(X²) = 0,003 ∫₀¹⁰ x²(10−x)²dx = 10</code>.<br>
+      • <code>V(X) = 10 − 2,5² = 3,75 ⇒ σ = √3,75 ≈ <b>1,9365</b></code>.</div>
+      <div class="step"><b>Bước c — Xác suất Bernoulli:</b><br>
+      <code>p = P(1 &lt; X &lt; 2) = 0,003 ∫₁² (10−x)²dx = 0,001(9³ − 8³) = <b>0,217</b></code>.<br>
+      <code>P(X ≥ 5) = P(5) + P(6) = C(6,5)·0,217⁵·0,783 + 0,217⁶ ≈ <b>0,00237</b></code>.</div>`
+  },
+  {
+    id: "Câu 10",
+    q: "Cho X có hàm mật độ: <code>f(x) = kx²(1−x)</code> khi x ∈ [0,1]; <code>0</code> khi khác.<br>a) Xác định k.<br>b) Tính E(X) và σ.<br>c) Tính xác suất trong 5 phép thử độc lập có không quá 2 lần X nhận giá trị trong khoảng (0,3; 0,7).",
+    inputs: [
+      { label: "a) Tìm k", ans: 12, tol: 0.05, hint: "12" },
+      { label: "b) E(X)", ans: 0.6, tol: 0.01, hint: "0,6" },
+      { label: "b) σ(X)", ans: 0.2, tol: 0.01, hint: "0,2" },
+      { label: "c) P(≤2 trong 5 lần)", ans: 0.3756, tol: 0.01, hint: "0,3756" }
+    ],
+    sol: `
+      <div class="step"><b>Bước a — Tìm k:</b> <code>∫₀¹ kx²(1−x)dx = k/12 = 1 ⇒ <b>k = 12</b></code>.</div>
+      <div class="step"><b>Bước b — E(X) và σ(X):</b><br>
+      • <code>E(X) = 12 ∫₀¹ x³(1−x)dx = <b>0,6</b></code>.<br>
+      • <code>E(X²) = 12 ∫₀¹ x⁴(1−x)dx = 0,4</code>.<br>
+      • <code>V(X) = 0,4 − 0,6² = 0,04 ⇒ σ = √0,04 = <b>0,2</b></code>.</div>
+      <div class="step"><b>Bước c — Xác suất Bernoulli:</b><br>
+      <code>p = P(0,3 &lt; X &lt; 0,7) = 12 ∫₀.₃⁰.⁷ x²(1−x)dx = <b>0,568</b></code>.<br>
+      <code>P(≤2) = P(0) + P(1) + P(2) ≈ <b>0,3756</b></code> (bấm <code>MENU 7 → Binomial CD</code> nhập x=2, N=5, p=0,568).</div>`
+  }
 ];
+
+function renderP3Card(d, containerId, prefix) {
+  const inputsHtml = d.inputs.map((inp, idx) => `
+    <div class="work-row">
+      <b style="min-width:210px">${inp.label}:</b>
+      <input type="text" id="${prefix}_i_${idx}" placeholder="Tự tính &amp; nhập...">
+      <span id="${prefix}_r_${idx}"></span>
+    </div>`).join('');
+  $(containerId).innerHTML = `
+    <div class="card">
+      <p style="margin:0 0 10px"><b>${d.id}:</b> ${d.q}</p>
+      <div style="border-top:1px dashed var(--bd); padding-top:8px;">
+        <b class="mu">Tự làm trước khi xem lời giải:</b>
+        ${inputsHtml}
+      </div>
+      <div class="pill-bar" style="margin-top:10px">
+        <button class="btn" id="${prefix}_check">Chấm bài &amp; Hiện lời giải chi tiết</button>
+      </div>
+      <div class="sol" id="${prefix}_sol">${d.sol}</div>
+      <div id="${prefix}_score"></div>
+    </div>`;
+  $(`#${prefix}_check`).onclick = () => {
+    let okCnt = 0;
+    d.inputs.forEach((inp, idx) => {
+      const el = $(`#${prefix}_i_${idx}`);
+      const val = pn(el.value);
+      const ok = !isNaN(val) && Math.abs(val - inp.ans) <= inp.tol;
+      if (ok) okCnt++;
+      $(`#${prefix}_r_${idx}`).innerHTML = ok
+        ? `<span class="tag-ok">✓ Đúng</span>`
+        : `<span class="tag-no">✗ Chưa đúng (ĐA: ${inp.hint})</span>`;
+    });
+    $(`#${prefix}_sol`).classList.add('show');
+    $(`#${prefix}_score`).innerHTML = `<div class="res-box">Kết quả: Đúng ${okCnt}/${d.inputs.length} ý. Hãy xem kỹ công thức và từng bước giải bên trên nhé!</div>`;
+  };
+}
+
 $('#p3Btns').innerHTML = P3.map((x,i)=>`<button data-i="${i}">${x.id}</button>`).join('');
 $('#p3Btns').onclick = e => {
   const i = e.target.dataset.i; if (i === undefined) return;
-  const d = P3[+i];
-  $('#p3Body').innerHTML = `<div class="card"><b>${d.id}:</b> ${d.q}<br><div class="pill-bar"><button class="btn" onclick="$('#p3sol').classList.toggle('show')">Hiện / Ẩn lời giải</button></div><div class="sol" id="p3sol">${d.sol}</div></div>`;
+  renderP3Card(P3[+i], '#p3Body', 'p3');
 };
+// Mở sẵn Câu 1 cho dễ thấy
+renderP3Card(P3[0], '#p3Body', 'p3');
 
 // ================= TRỘN ĐỀ 60 PHÚT =================
 let tmr = null;
@@ -509,8 +733,9 @@ $('#newMix').onclick = () => {
   const e3 = P3[Math.floor(Math.random() * P3.length)];
   $('#mixBody').innerHTML = `<h2>Phần 1: 8 câu Trắc nghiệm</h2>` +
     qs.map((q,i)=>`<div class="card"><b>Câu ${i+1}.</b> ${q[0]}${q[1].map((o,j)=>`<label><input type="radio" name="mx_${i}" value="${j}"> ${'ABCD'[j]}. ${o}</label>`).join('')}<div class="sol" id="mxs_${i}"><b>Đáp án: ${'ABCD'[q[2]]}.</b> ${q[3]}</div></div>`).join('') +
-    `<h2>Phần 3: Tự luận (${e3.id})</h2><div class="card"><p>${e3.q}</p><button onclick="this.nextElementSibling.classList.toggle('show')">Hiện đáp án</button><div class="sol">${e3.sol}</div></div>` +
-    `<button class="btn" id="mxSub">Chấm phần trắc nghiệm</button><div id="mxRes"></div>`;
+    `<button class="btn" id="mxSub">Chấm phần trắc nghiệm</button><div id="mxRes"></div>` +
+    `<h2>Phần 3: Tự luận (${e3.id})</h2><div id="mxP3"></div>`;
+  renderP3Card(e3, '#mxP3', 'mxp3');
   $('#mxSub').onclick = () => {
     let sc = 0;
     qs.forEach((q,i) => {
@@ -525,4 +750,4 @@ $('#newMix').onclick = () => {
 </script>
 </body>
 </html>
-Displaying index.html.
+Displaying index-v2.html.

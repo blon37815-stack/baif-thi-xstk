@@ -368,56 +368,56 @@ function renderP1(exam) {
 
 // ================= PHẦN 2: 64 CÂU ĐẦY ĐỦ LỜI VĂN + CÔNG THỨC + CÁCH TÍNH CHI TIẾT =================
 const P2 = [
-  { name: "1. Mẫu x̄, σx, s (10 câu)", tip: "Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (tức sx, chia n−1). Casio: MENU 6 → 1-Variable.", blocks: [
-    { t:"Câu 1.", q:"Điều tra 100 hộ dân cư về mức độ sử dụng nước sạch X (m³/người/tháng), ta thu được bảng số liệu sau. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "1", "2", "3", "4", "7", "8"], r:[["Số hộ", "4", "10", "40", "30", "10", "6"]], qs:[
+  { name: "1. Mẫu x̄, σx, s (10 câu)", tip: "Tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (Casio: σx, chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (Casio: sx, chia n−1).", blocks: [
+    { t:"Câu 1.", q:"Điều tra 100 hộ dân cư về mức độ sử dụng nước sạch X (m³/người/tháng), ta thu được bảng số liệu sau. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "1", "2", "3", "4", "7", "8"], r:[["Số hộ", "4", "10", "40", "30", "10", "6"]], qs:[
       ["Trung bình mẫu x̄",3.8200,0.02,"3,82","n = 100.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 382 / 100 = <b>3,82</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",1.7285,0.02,"1,728","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(298,76 / 100) ≈ <b>1,728</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",1.7372,0.02,"1,737","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(298,76 / 99) ≈ <b>1,737</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",1.7285,0.02,"1,728","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(298,76 / 100) ≈ <b>1,728</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",1.7372,0.02,"1,737","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(298,76 / 99) ≈ <b>1,737</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 2.", q:"Cho bảng số liệu mẫu ghép lớp sau (n = 400). Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22", "22–24"], r:[["Tần số", "10", "35", "91", "132", "83", "31", "18"]], qs:[
+    { t:"Câu 2.", q:"Cho bảng số liệu mẫu ghép lớp sau (n = 400). Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22", "22–24"], r:[["Tần số", "10", "35", "91", "132", "83", "31", "18"]], qs:[
       ["Trung bình mẫu x̄",17.0400,0.02,"17,04","n = 400.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 6816 / 400 = <b>17,04</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",2.6265,0.02,"2,626","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(2759,36 / 400) ≈ <b>2,626</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",2.6298,0.02,"2,630","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(2759,36 / 399) ≈ <b>2,630</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",2.6265,0.02,"2,626","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(2759,36 / 400) ≈ <b>2,626</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",2.6298,0.02,"2,630","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(2759,36 / 399) ≈ <b>2,630</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 3.", q:"Điều tra tổng thu nhập X (triệu đồng/tháng) của 110 gia đình thu được bảng sau. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22", "22–24"], r:[["Tần số", "9", "15", "18", "20", "16", "18", "14"]], qs:[
+    { t:"Câu 3.", q:"Điều tra tổng thu nhập X (triệu đồng/tháng) của 110 gia đình thu được bảng sau. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22", "22–24"], r:[["Tần số", "9", "15", "18", "20", "16", "18", "14"]], qs:[
       ["Trung bình mẫu x̄",17.3455,0.02,"17,345","n = 110.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 1908 / 110 = <b>17,345</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",3.6666,0.02,"3,667","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(1478,87 / 110) ≈ <b>3,667</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",3.6834,0.02,"3,683","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(1478,87 / 109) ≈ <b>3,683</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",3.6666,0.02,"3,667","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(1478,87 / 110) ≈ <b>3,667</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",3.6834,0.02,"3,683","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(1478,87 / 109) ≈ <b>3,683</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 4.", q:"Khảo sát thu nhập bình quân (triệu đồng/tháng) của 100 cán bộ công nhân viên. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "6", "7", "8", "9", "10", "11"], r:[["Số nv", "4", "10", "40", "30", "10", "6"]], qs:[
+    { t:"Câu 4.", q:"Khảo sát thu nhập bình quân (triệu đồng/tháng) của 100 cán bộ công nhân viên. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "6", "7", "8", "9", "10", "11"], r:[["Số nv", "4", "10", "40", "30", "10", "6"]], qs:[
       ["Trung bình mẫu x̄",8.5000,0.02,"8,5","n = 100.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 850 / 100 = <b>8,5</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",1.1180,0.02,"1,118","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(125,00 / 100) ≈ <b>1,118</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",1.1237,0.02,"1,124","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(125,00 / 99) ≈ <b>1,124</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",1.1180,0.02,"1,118","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(125,00 / 100) ≈ <b>1,118</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",1.1237,0.02,"1,124","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(125,00 / 99) ≈ <b>1,124</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 5.", q:"Cân thử trọng lượng X (gam) của 95 sản phẩm trên dây chuyền. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "0–5", "5–10", "10–15", "15–20", "20–25", "25–30", "30–35"], r:[["Số sp", "3", "7", "10", "20", "30", "15", "10"]], qs:[
+    { t:"Câu 5.", q:"Cân thử trọng lượng X (gam) của 95 sản phẩm trên dây chuyền. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "0–5", "5–10", "10–15", "15–20", "20–25", "25–30", "30–35"], r:[["Số sp", "3", "7", "10", "20", "30", "15", "10"]], qs:[
       ["Trung bình mẫu x̄",20.5000,0.02,"20,5","n = 95.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 1947,5 / 95 = <b>20,5</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",7.4481,0.02,"7,448","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(5270,00 / 95) ≈ <b>7,448</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",7.4876,0.02,"7,488","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(5270,00 / 94) ≈ <b>7,488</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",7.4481,0.02,"7,448","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(5270,00 / 95) ≈ <b>7,448</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",7.4876,0.02,"7,488","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(5270,00 / 94) ≈ <b>7,488</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 6.", q:"Điều tra thu nhập X (triệu đồng/tháng) của 40 hộ gia đình. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "4", "4,5", "5", "5,5", "6", "6,5", "7", "7,5", "8"], r:[["Số hộ", "1", "3", "4", "6", "8", "7", "6", "3", "2"]], qs:[
+    { t:"Câu 6.", q:"Điều tra thu nhập X (triệu đồng/tháng) của 40 hộ gia đình. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "4", "4,5", "5", "5,5", "6", "6,5", "7", "7,5", "8"], r:[["Số hộ", "1", "3", "4", "6", "8", "7", "6", "3", "2"]], qs:[
       ["Trung bình mẫu x̄",6.1125,0.02,"6,112","n = 40.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 244,5 / 40 = <b>6,112</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",0.9778,0.02,"0,978","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(38,24 / 40) ≈ <b>0,978</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",0.9903,0.02,"0,990","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(38,24 / 39) ≈ <b>0,990</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",0.9778,0.02,"0,978","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(38,24 / 40) ≈ <b>0,978</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",0.9903,0.02,"0,990","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(38,24 / 39) ≈ <b>0,990</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 7.", q:"Khảo sát nhu cầu hàng hóa X (kg/tháng) của 400 hộ gia đình. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "0–1", "1–2", "2–3", "3–4", "4–5", "5–6", "6–7", "7–8"], r:[["Số hộ", "10", "35", "86", "132", "78", "31", "18", "10"]], qs:[
+    { t:"Câu 7.", q:"Khảo sát nhu cầu hàng hóa X (kg/tháng) của 400 hộ gia đình. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "0–1", "1–2", "2–3", "3–4", "4–5", "5–6", "6–7", "7–8"], r:[["Số hộ", "10", "35", "86", "132", "78", "31", "18", "10"]], qs:[
       ["Trung bình mẫu x̄",3.6200,0.02,"3,62","n = 400.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 1448 / 400 = <b>3,62</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",1.4442,0.02,"1,444","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(834,24 / 400) ≈ <b>1,444</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",1.4460,0.02,"1,446","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(834,24 / 399) ≈ <b>1,446</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",1.4442,0.02,"1,444","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(834,24 / 400) ≈ <b>1,444</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",1.4460,0.02,"1,446","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(834,24 / 399) ≈ <b>1,446</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 8.", q:"Kiểm tra hàm lượng vitamin C (%) của 100 trái cây thu hoạch. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "5–7", "7–9", "9–11", "11–13", "13–15", "15–17"], r:[["Số trái", "5", "10", "20", "35", "25", "5"]], qs:[
+    { t:"Câu 8.", q:"Kiểm tra hàm lượng vitamin C (%) của 100 trái cây thu hoạch. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "5–7", "7–9", "9–11", "11–13", "13–15", "15–17"], r:[["Số trái", "5", "10", "20", "35", "25", "5"]], qs:[
       ["Trung bình mẫu x̄",11.6000,0.02,"11,6","n = 100.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 1160 / 100 = <b>11,6</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",2.4166,0.02,"2,417","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(584,00 / 100) ≈ <b>2,417</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",2.4288,0.02,"2,429","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(584,00 / 99) ≈ <b>2,429</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",2.4166,0.02,"2,417","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(584,00 / 100) ≈ <b>2,417</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",2.4288,0.02,"2,429","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(584,00 / 99) ≈ <b>2,429</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 9.", q:"Thống kê doanh thu (triệu đồng) của 121 cửa hàng văn phòng phẩm. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26"], r:[["Số CH", "6", "8", "12", "18", "23", "18", "11", "10", "8", "7"]], qs:[
+    { t:"Câu 9.", q:"Thống kê doanh thu (triệu đồng) của 121 cửa hàng văn phòng phẩm. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26"], r:[["Số CH", "6", "8", "12", "18", "23", "18", "11", "10", "8", "7"]], qs:[
       ["Trung bình mẫu x̄",21.3884,0.02,"21,388","n = 121.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 2588 / 121 = <b>21,388</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",2.3544,0.02,"2,354","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(670,74 / 121) ≈ <b>2,354</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",2.3642,0.02,"2,364","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(670,74 / 120) ≈ <b>2,364</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",2.3544,0.02,"2,354","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(670,74 / 121) ≈ <b>2,354</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",2.3642,0.02,"2,364","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(670,74 / 120) ≈ <b>2,364</b></code> (Casio: đọc <b>sx</b>)"]
     ]},
-    { t:"Câu 10.", q:"Đo thời gian gia công X (phút) của 34 chi tiết máy. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn mẫu σx (chia n) và độ lệch chuẩn hiệu chỉnh s (chia n−1).", h:["X", "14", "16", "18", "20", "24"], r:[["Số CT", "2", "6", "14", "8", "4"]], qs:[
+    { t:"Câu 10.", q:"Đo thời gian gia công X (phút) của 34 chi tiết máy. Hãy tìm trung bình mẫu x̄, độ lệch chuẩn không hiệu chỉnh σx (chia n) và độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1).", h:["X", "14", "16", "18", "20", "24"], r:[["Số CT", "2", "6", "14", "8", "4"]], qs:[
       ["Trung bình mẫu x̄",18.5882,0.02,"18,588","n = 34.<br><code>x̄ = Σ(xᵢ·nᵢ) / n = 632 / 34 = <b>18,588</b></code>"],
-      ["Độ lệch chuẩn mẫu σx (chia n)",2.5451,0.02,"2,545","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(220,24 / 34) ≈ <b>2,545</b></code> (Casio: đọc <b>σx</b>)"],
-      ["Độ lệch chuẩn hiệu chỉnh s (chia n−1)",2.5834,0.02,"2,583","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(220,24 / 33) ≈ <b>2,583</b></code> (Casio: đọc <b>sx</b>)"]
+      ["Độ lệch chuẩn không hiệu chỉnh σx (chia n)",2.5451,0.02,"2,545","<code>σx = √[ Σnᵢ(xᵢ−x̄)² / n ] = √(220,24 / 34) ≈ <b>2,545</b></code> (Casio: đọc <b>σx</b>)"],
+      ["Độ lệch chuẩn mẫu hiệu chỉnh s (chia n−1)",2.5834,0.02,"2,583","<code>s = sx = √[ Σnᵢ(xᵢ−x̄)² / (n−1) ] = √(220,24 / 33) ≈ <b>2,583</b></code> (Casio: đọc <b>sx</b>)"]
     ]}
   ]},
   { name: "2. Ước lượng TB (4 câu, 12 ý)", tip: "2 phía: x̄ ± u(α/2)·s/√n • Tối đa: x̄ + u(α)·s/√n • Tối thiểu: x̄ − u(α)·s/√n.", blocks: [
@@ -818,4 +818,4 @@ $('#newMix').onclick = () => {
 </script>
 </body>
 </html>
-Displaying index-v6.html.
+Displaying index-v7.html.
